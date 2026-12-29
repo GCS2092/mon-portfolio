@@ -102,7 +102,7 @@ export default function ProjectDetailPage() {
     <div className="min-h-screen bg-slate-50">
       <section
         ref={heroRef}
-        className={`mt-20 md:mt-24 max-w-5xl mx-3 lg:mx-auto p-4 md:p-10 rounded-3xl bg-white transition-all duration-700 ${
+        className={`mt-3 md:mt-24 max-w-5xl mx-3 lg:mx-auto p-4 md:p-10 rounded-3xl bg-white transition-all duration-700 ${
           heroVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5'
         }`}
       >

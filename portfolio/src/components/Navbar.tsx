@@ -16,9 +16,8 @@ export default function Navbar() {
 
   return (
     <>
-      <header className="fixed top-3 inset-x-0 z-50 px-4 md:px-6">
-        <nav className="max-w-5xl mx-auto flex items-center justify-between gap-3 bg-white/90 backdrop-blur-md shadow-sm rounded-full px-5 py-2">
-          <Link to="/#hero" onClick={() => scrollTo('/#hero')} className="font-display font-medium">{personalInfo.name.toLowerCase().replace(' ', '.')}</Link>
+      <header className="pointer-events-none fixed top-6 md:top-3 inset-x-0 z-50 px-7 md:px-6">
+        <nav className="pointer-events-auto ml-auto w-fit md:mx-auto md:w-full md:max-w-5xl flex items-center md:justify-between gap-3 bg-white/90 backdrop-blur-md shadow-sm rounded-full p-1.5 md:px-5 md:py-2">
           <div className="hidden md:flex items-center gap-6 text-sm">
             {items.slice(1).map((i) => (
               <Link key={i.to} to={i.to} onClick={() => scrollTo(i.to)} className={i.active ? 'text-blue-600 font-medium' : 'text-slate-600 hover:text-slate-900'}>{i.label}</Link>

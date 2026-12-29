@@ -12,7 +12,7 @@ export default function Hero() {
   const tools = Array.from(new Set(projects.flatMap((p) => (p.stack ?? []).map((s) => s.name))))
 
   return (
-    <section id="hero" className="max-w-5xl mx-auto px-4 md:px-6 pt-24 md:pt-28">
+    <section id="hero" className="max-w-5xl mx-auto px-4 md:px-6 pt-3 md:pt-28">
       <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
         <div className="md:col-span-3 rounded-3xl bg-slate-900 text-white p-7 md:p-12">
           <div className="flex items-center gap-2 text-xs text-emerald-300 mb-8">

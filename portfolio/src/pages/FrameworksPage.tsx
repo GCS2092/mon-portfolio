@@ -28,7 +28,7 @@ export default function FrameworksPage() {
 
   return (
     <div className="min-h-screen bg-slate-50">
-      <section className="pt-32 pb-16 max-w-5xl mx-auto px-6">
+      <section className="pt-16 md:pt-32 pb-10 md:pb-16 max-w-5xl mx-auto px-6">
         <div className="inline-flex items-center gap-2 mb-6 px-3 py-1.5 rounded-full border border-slate-200 bg-white text-xs text-slate-600 font-mono">
           <span className="w-1.5 h-1.5 rounded-full bg-blue-600" />
           {lang === 'fr' ? 'Compétences & intégrations' : 'Skills & integrations'}
