@@ -61,7 +61,8 @@ export default function AdminPage() {
 
   const [showEnglishFields, setShowEnglishFields] = useState(false)
 
-  const [adminToken, setAdminToken] = useState('')
+  // L’authentification passe par le cookie de session (voir api/auth.ts)
+  const adminToken = 'session'
   const [autoPublish, setAutoPublish] = useState(false)
   const [projectsDirty, setProjectsDirty] = useState(false)
   const [publishState, setPublishState] = useState<
@@ -400,15 +401,6 @@ export default function AdminPage() {
           <div className="flex flex-col md:flex-row md:items-end gap-4 justify-between">
             <div className="flex-1">
               <div className="text-sm font-mono text-[#6B6B6B] mb-2">Publication Vercel (KV)</div>
-              <label className="flex flex-col gap-1">
-                <span className="text-xs font-mono text-[#6B6B6B]">ADMIN_TOKEN</span>
-                <input
-                  value={adminToken}
-                  onChange={(e) => setAdminToken(e.target.value)}
-                  className="px-4 py-3 rounded-xl border border-[#E8E6E1] bg-[#FAF9F7] focus:outline-none focus:ring-2 focus:ring-[#2D5BE3]/30 w-full"
-                  placeholder="Colle ton token Vercel ici"
-                />
-              </label>
               <div className="mt-3 flex flex-col sm:flex-row sm:items-center gap-2">
                 <label className="flex items-center gap-2 text-xs font-mono text-[#6B6B6B]">
                   <input
@@ -417,14 +409,14 @@ export default function AdminPage() {
                     onChange={(e) => setAutoPublish(e.target.checked)}
                     className="accent-[#1A1A1A]"
                   />
-                  Auto-publier (avec ADMIN_TOKEN)
+                  Auto-publier
                 </label>
                 {projectsDirty && (
                   <span className="text-xs font-mono text-amber-700">Modifs non publiées</span>
                 )}
               </div>
               <div className="text-xs text-[#6B6B6B] mt-2">
-                Le token n’est pas stocké. Il sert uniquement à envoyer les données vers Vercel.
+                La publication utilise ta session admin (8 h).
               </div>
             </div>
 

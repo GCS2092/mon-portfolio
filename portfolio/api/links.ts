@@ -1,12 +1,9 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node'
 import { neon } from '@neondatabase/serverless'
+import { requireAdmin } from './_auth.js'
 
 const KV_KEY = 'portfolio:links:v1'
 const sql = neon(process.env.DATABASE_URL!)
-
-function unauthorized(res: VercelResponse) {
-  res.status(401).json({ error: 'unauthorized' })
-}
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method === 'GET') {
@@ -30,19 +27,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       return
     }
 
-    const expected = process.env.ADMIN_TOKEN
-    if (!expected) {
-      res.status(500).json({ error: 'missing_admin_token' })
-      return
-    }
-
-    const auth = req.headers.authorization
-    const token = auth?.startsWith('Bearer ') ? auth.slice(7) : null
-
-    if (!token || token !== expected) {
-      unauthorized(res)
-      return
-    }
+    if (!requireAdmin(req, res)) return
 
     const body = req.body as unknown
 
