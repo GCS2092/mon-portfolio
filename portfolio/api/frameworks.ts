@@ -1,6 +1,7 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node'
 import { neon } from '@neondatabase/serverless'
 import { requireAdmin } from './_auth.js'
+import { backup } from './_history.js'
 
 const KV_KEY = 'portfolio:frameworks:v1'
 const sql = neon(process.env.DATABASE_URL!)
@@ -31,7 +32,12 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     if (!requireAdmin(req, res)) return
 
     const body = req.body as unknown
+    if (!body || typeof body !== 'object' || Array.isArray(body)) {
+      res.status(400).json({ error: 'invalid_frameworks' })
+      return
+    }
 
+    await backup(KV_KEY)
     await sql`
       INSERT INTO app_kv (key, value, updated_at)
       VALUES (${KV_KEY}, ${JSON.stringify(body)}::jsonb, now())

@@ -1,6 +1,7 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node'
 import { neon } from '@neondatabase/serverless'
 import { requireAdmin } from './_auth.js'
+import { backup } from './_history.js'
 
 const KV_KEY = 'portfolio:projects:v1'
 const sql = neon(process.env.DATABASE_URL!)
@@ -43,8 +44,15 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       return
     }
 
+    const slugs = projectsPayload.map((p) => (typeof p?.slug === 'string' ? p.slug.trim() : ''))
+    const titled = projectsPayload.every((p) => typeof p?.title === 'string' && p.title.trim())
+    if (!titled || slugs.some((s) => !s) || new Set(slugs).size !== slugs.length) {
+      res.status(400).json({ error: 'invalid_projects' })
+      return
+    }
     const jsonPayload = JSON.stringify(projectsPayload)
 
+    await backup(KV_KEY)
     await sql`
       INSERT INTO app_kv (key, value, updated_at)
       VALUES (${KV_KEY}, ${jsonPayload}::jsonb, now())

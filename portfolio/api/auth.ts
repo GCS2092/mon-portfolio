@@ -1,5 +1,6 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node'
 import { neon } from '@neondatabase/serverless'
+import { createHash } from 'node:crypto'
 import { isAdmin, matchTotp, safeEqual, sessionCookie } from './_auth.js'
 
 const MAX_ATTEMPTS = 10 // par tranche de 15 minutes
@@ -30,11 +31,14 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     return
   }
   const sql = neon(DATABASE_URL)
+  const ip = String(req.headers['x-real-ip'] ?? req.headers['x-forwarded-for'] ?? 'inconnue').split(',')[0].trim()
+  const attemptsKey = `auth:attempts:${createHash('sha256').update(ip).digest('hex').slice(0, 32)}`
+  await sql`DELETE FROM app_kv WHERE starts_with(key, 'auth:attempts') AND updated_at < now() - interval '1 day'`
 
   // Compte la tentative AVANT de vérifier (limite les essais en rafale)
   const rows = (await sql`
     INSERT INTO app_kv (key, value, updated_at)
-    VALUES ('auth:attempts', '{"count":1}'::jsonb, now())
+    VALUES (${attemptsKey}, '{"count":1}'::jsonb, now())
     ON CONFLICT (key) DO UPDATE SET
       value = CASE WHEN app_kv.updated_at < now() - interval '15 minutes'
         THEN '{"count":1}'::jsonb
@@ -71,7 +75,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     return
   }
 
-  await sql`DELETE FROM app_kv WHERE key = 'auth:attempts';`
+  await sql`DELETE FROM app_kv WHERE key = ${attemptsKey};`
   res.setHeader('Set-Cookie', sessionCookie())
   res.status(200).json({ ok: true })
 }

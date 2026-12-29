@@ -1,8 +1,9 @@
+import { errorMessage } from '../../admin/errorMessage'
 import type { SocialLink } from '../types'
 
 export async function fetchLinksFromServer(): Promise<SocialLink[] | null> {
   const res = await fetch('/api/links', { method: 'GET' })
-  if (!res.ok) return null
+  if (!res.ok) throw new Error(`chargement impossible (erreur ${res.status})`)
   const json = (await res.json()) as { links: unknown }
   if (!Array.isArray(json.links)) return null
   return json.links as SocialLink[]
@@ -18,8 +19,5 @@ export async function saveLinksToServer(links: SocialLink[], adminToken: string)
     body: JSON.stringify(links),
   })
 
-  if (!res.ok) {
-    const text = await res.text().catch(() => '')
-    throw new Error(text || 'save_failed')
-  }
+  if (!res.ok) throw new Error(await errorMessage(res))
 }

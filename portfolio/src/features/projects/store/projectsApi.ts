@@ -1,8 +1,9 @@
+import { errorMessage } from '../../admin/errorMessage'
 import type { Project } from '../types'
 
 export async function fetchProjectsFromServer(): Promise<Project[] | null> {
   const res = await fetch('/api/projects', { method: 'GET' })
-  if (!res.ok) return null
+  if (!res.ok) throw new Error(`chargement impossible (erreur ${res.status})`)
   const json = (await res.json()) as { projects: unknown }
   if (!Array.isArray(json.projects)) return null
   return json.projects as Project[]
@@ -18,8 +19,5 @@ export async function saveProjectsToServer(projects: Project[], adminToken: stri
     body: JSON.stringify(projects),
   })
 
-  if (!res.ok) {
-    const text = await res.text().catch(() => '')
-    throw new Error(text || 'save_failed')
-  }
+  if (!res.ok) throw new Error(await errorMessage(res))
 }

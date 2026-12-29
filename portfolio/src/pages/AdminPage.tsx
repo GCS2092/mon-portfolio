@@ -67,10 +67,10 @@ export default function Page() {
       <input inputMode="numeric" autoComplete="one-time-code" placeholder="Code à 6 chiffres" required
         pattern="[0-9]{6}" maxLength={6}
         value={code} onChange={(e) => setCode(e.target.value)} className={field} />
-      <button type="submit" className="bg-indigo-600 hover:bg-indigo-700 text-white font-medium px-5 py-3 rounded-xl">
+      <button type="submit" className="bg-blue-600 hover:bg-blue-700 text-white font-medium px-5 py-3 rounded-xl">
         Se connecter
       </button>
-      {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
+      {error && <p role="alert" className="text-sm text-red-700 bg-red-50 border border-red-200 rounded-lg px-4 py-3">{error}</p>}
     </form>
   )
 }
