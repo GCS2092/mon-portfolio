@@ -533,7 +533,7 @@ export default function AdminPage({ onLogout }: { onLogout?: () => void }) {
                 <button
                   type="button"
                   onClick={() => {
-                    if (!window.confirm('Remettre les projets par dÃ©faut ?')) return; resetToDefault()
+                    if (!window.confirm('Remettre les projets par défaut ?')) return; resetToDefault()
                     startNew()
                     setProjectsDirty(true)
                   }}
@@ -768,7 +768,7 @@ export default function AdminPage({ onLogout }: { onLogout?: () => void }) {
             </div>
           </div>
 
-          <div className={tab === 'projects' ? 'lg:col-span-2' : 'hidden'}>
+          <div className={tab === 'projects' ? 'lg:col-span-2 min-w-0' : 'hidden'}>
             <div className="bg-white border border-slate-200 rounded-xl p-6 shadow-sm">
               <div className="sm:sticky sm:top-[60px] lg:top-[52px] z-[5] bg-white py-3 flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-3 mb-4">
                 <h2 className="text-lg font-medium text-slate-800">
@@ -996,7 +996,7 @@ export default function AdminPage({ onLogout }: { onLogout?: () => void }) {
                       key={idx}
                       className="p-4 rounded-xl border border-slate-200 bg-slate-50"
                     >
-                      <div className="flex items-start justify-between gap-4 mb-3">
+                      <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 sm:gap-4 mb-3">
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-3 flex-1">
                           <label className="flex flex-col gap-1">
                             <span className="text-xs font-medium text-slate-500">Nom</span>

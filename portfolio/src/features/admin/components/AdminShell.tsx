@@ -56,7 +56,7 @@ export function AdminShell({ tab, onTab, onLogout, onPublish, dirty, children }:
               className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-left transition-colors ${tab === i.id ? `${i.active} text-white` : 'hover:bg-slate-800 hover:text-white'}`}>
               <Icon d={i.icon} />
               <span className="flex-1">{i.label}</span>
-              {dirty[i.id] && <span title="Modifs non publiÃ©es" className="w-2 h-2 rounded-full bg-amber-400" />}
+              {dirty[i.id] && <span title="Modifs non publiées" className="w-2 h-2 rounded-full bg-amber-400" />}
             </button>
           ))}
         </nav>
@@ -65,7 +65,7 @@ export function AdminShell({ tab, onTab, onLogout, onPublish, dirty, children }:
           <Link to="/" className="px-3 py-2 rounded-xl text-sm hover:bg-slate-800 hover:text-white">Voir le site</Link>
           {onLogout && (
             <button type="button" onClick={onLogout} className="px-3 py-2 rounded-xl text-sm text-left text-rose-400 hover:bg-rose-500/10">
-              Se dÃ©connecter
+              Se déconnecter
             </button>
           )}
         </div>
@@ -123,16 +123,16 @@ export function AdminOverview({ projects, linksCount, onOpen, onNew, onTab }: {
 
       <div className="flex flex-wrap gap-3">
         <button type="button" onClick={onNew} className="bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium px-4 py-2 rounded-xl">+ Nouveau projet</button>
-        <button type="button" onClick={() => onTab('links')} className="bg-teal-600 hover:bg-teal-700 text-white text-sm font-medium px-4 py-2 rounded-xl">GÃ©rer les liens</button>
+        <button type="button" onClick={() => onTab('links')} className="bg-teal-600 hover:bg-teal-700 text-white text-sm font-medium px-4 py-2 rounded-xl">Gérer les liens</button>
         <button type="button" onClick={() => onTab('frameworks')} className="bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 text-sm font-medium px-4 py-2 rounded-xl">Page Frameworks</button>
       </div>
 
       <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
-        <h2 className="px-5 py-4 font-semibold border-b border-slate-200">Projets rÃ©cents</h2>
+        <h2 className="px-5 py-4 font-semibold border-b border-slate-200">Projets récents</h2>
         {[...projects].sort((a, b) => Number(b.year) - Number(a.year)).slice(0, 5).map((p) => (
           <button key={p.slug} type="button" onClick={() => onOpen(p.slug)} className="w-full flex items-center justify-between gap-3 px-5 py-3 text-left border-b border-slate-100 hover:bg-slate-50">
-            <span className="text-sm font-medium">{p.title}</span>
-            <span className="text-xs text-slate-500">{p.status || p.year}</span>
+            <span className="min-w-0 truncate text-sm font-medium">{p.title}</span>
+            <span className="shrink-0 text-xs text-slate-500">{p.status || p.year}</span>
           </button>
         ))}
       </div>
