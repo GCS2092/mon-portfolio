@@ -34,7 +34,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
     await sql`
       INSERT INTO app_kv (key, value, updated_at)
-      VALUES (${KV_KEY}, ${body}::jsonb, now())
+      VALUES (${KV_KEY}, ${JSON.stringify(body)}::jsonb, now())
       ON CONFLICT (key)
       DO UPDATE SET value = EXCLUDED.value, updated_at = now();
     `

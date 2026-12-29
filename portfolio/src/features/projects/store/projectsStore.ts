@@ -13,21 +13,7 @@ export function loadProjects(): Project[] {
   try {
     const parsed = JSON.parse(raw) as unknown
     if (!Array.isArray(parsed)) return defaultProjects
-    const stored = parsed as Project[]
-
-    const bySlug = new Map<string, Project>()
-    for (const p of stored) {
-      if (p && typeof p.slug === 'string' && p.slug.trim()) {
-        bySlug.set(p.slug, p)
-      }
-    }
-
-    const merged: Project[] = [...stored]
-    for (const p of defaultProjects) {
-      if (!bySlug.has(p.slug)) merged.push(p)
-    }
-
-    return merged
+    return parsed as Project[]
   } catch {
     return defaultProjects
   }
