@@ -1,3 +1,4 @@
+import { clientTexts } from './clientTexts'
 import { createContext, useCallback, useEffect, useMemo, useState } from 'react'
 import type { ReactNode } from 'react'
 import type { Lang } from './types'
@@ -40,7 +41,7 @@ export function I18nProvider({ children }: { children: ReactNode }) {
 
   const t = useCallback(
     (key: TranslationKey, params?: Record<string, string | number>) => {
-      const template = translations[lang][key] ?? key
+      const template = clientTexts[lang][key] ?? translations[lang][key] ?? key
       return interpolate(template, params)
     },
     [lang]

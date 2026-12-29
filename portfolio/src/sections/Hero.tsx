@@ -19,11 +19,13 @@ export default function Hero() {
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-300 animate-pulse" />
             {t('hero.available')}
           </div>
-          <h1 className="font-display font-medium tracking-tight leading-tight text-4xl md:text-6xl mb-6 break-words">
-            {personalInfo.name}.<br />
-            <span className="text-slate-400">{t('hero.title')}</span>
+          <h1 className="font-display font-semibold tracking-tight leading-[1.1] text-4xl md:text-6xl max-w-3xl mb-6">
+            {lang === 'fr' ? 'Votre activité mérite ' : 'Your business deserves '}
+            <span className="bg-gradient-to-r from-blue-400 to-emerald-300 bg-clip-text text-transparent">
+              {lang === 'fr' ? 'd’être vue.' : 'to be seen.'}
+            </span>
           </h1>
-          <p className="text-slate-300 max-w-xl leading-relaxed mb-8">{t('hero.subtitle')}</p>
+          <p className="text-slate-300 text-base md:text-lg max-w-xl leading-relaxed mb-8">{t('hero.subtitle')}</p>
           <div className="flex flex-wrap gap-3 text-sm">
             <a href="#projects" className="bg-white text-slate-900 font-medium px-6 py-3 rounded-full hover:bg-blue-100 transition-colors">{t('hero.ctaProjects')} &rarr;</a>
             <a href={`mailto:${personalInfo.email}`} className="border border-slate-700 hover:border-slate-400 px-6 py-3 rounded-full transition-colors break-all">{personalInfo.email}</a>

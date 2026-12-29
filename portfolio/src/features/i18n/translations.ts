@@ -59,7 +59,7 @@ const fr: Dict = {
 
   'about.title': 'À propos',
   'about.body':
-    "Je suis développeur Frontend junior. Je cherche un poste junior et je prends aussi des missions freelance (landing pages, intégration, petites apps).\n\nJe privilégie un code propre, une UI soignée et des livraisons claires.",
+    "Je suis développeur Frontend. Je cherche un poste et je prends aussi des missions freelance (landing pages, intégration, petites apps).\n\nJe privilégie un code propre, une UI soignée et des livraisons claires.",
   'about.hire.kicker': 'Parcours Job',
   'about.hire.title': 'Pour les recruteurs',
   'about.hire.body':
@@ -70,9 +70,9 @@ const fr: Dict = {
     "Missions courtes et cadrées :\n- site vitrine / landing page\n- intégration Figma → React\n- petite app avec CRUD + admin\n\nObjectif : livrer vite et proprement, avec un périmètre clair.",
 
   'hero.available': 'Disponible pour des projets',
-  'hero.title': 'Développeur Frontend junior',
+  'hero.title': 'Développeur Frontend',
   'hero.subtitle':
-    "Je construis des interfaces web modernes, responsives et maintenables (React/TypeScript). Profil junior, approche professionnelle : structure, qualité et livrables.",
+    "Je construis des interfaces web modernes, responsives et maintenables (React/TypeScript). Approche professionnelle : structure, qualité et livrables.",
   'hero.ctaProjects': 'Voir mes projets',
 
   'projects.title': 'Projets',
@@ -129,7 +129,7 @@ const en: Dict = {
 
   'about.title': 'About',
   'about.body':
-    'I am a junior Frontend Developer. I am looking for a junior role and I also take beginner-friendly freelance missions (landing pages, integrations, small apps).\n\nI focus on clean code, polished UI, and clear deliverables.',
+    'I am a Frontend Developer. I am looking for a role and I also take beginner-friendly freelance missions (landing pages, integrations, small apps).\n\nI focus on clean code, polished UI, and clear deliverables.',
   'about.hire.kicker': 'Job track',
   'about.hire.title': 'For recruiters',
   'about.hire.body':
@@ -140,9 +140,9 @@ const en: Dict = {
     'Short, well-scoped missions:\n- landing page / website\n- Figma → React integration\n- small app with CRUD + admin\n\nGoal: deliver quickly and cleanly, with a clear scope.',
 
   'hero.available': 'Available for projects',
-  'hero.title': 'Junior Frontend Developer',
+  'hero.title': 'Frontend Developer',
   'hero.subtitle':
-    'I build modern, responsive, and maintainable web interfaces (React/TypeScript). Junior profile, professional approach: structure, quality, and clear deliverables.',
+    'I build modern, responsive, and maintainable web interfaces (React/TypeScript). Professional approach: structure, quality, and clear deliverables.',
   'hero.ctaProjects': 'View my projects',
 
   'projects.title': 'Projects',
