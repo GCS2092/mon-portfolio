@@ -883,6 +883,16 @@ export default function AdminPage({ onLogout }: { onLogout?: () => void }) {
                 </label>
 
                 <label className="flex flex-col gap-1">
+                  <span className="text-xs font-medium text-slate-500">Image (URL ou /projects/nom.png)</span>
+                  <input
+                    value={draft.image ?? ''}
+                    onChange={(e) => setDraft((d) => ({ ...d, image: e.target.value }))}
+                    className="px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-blue-600/20"
+                    placeholder="Vide = capture automatique du site"
+                  />
+                </label>
+
+                <label className="flex flex-col gap-1">
                   <span className="text-xs font-medium text-slate-500">Repo Git</span>
                   <input
                     value={draft.repoUrl ?? ''}

@@ -25,6 +25,7 @@ export type Project = {
   year: string
   status?: string
   link: string
+  image?: string
   repoUrl?: string
   tags: string[]
   shortDescription: string

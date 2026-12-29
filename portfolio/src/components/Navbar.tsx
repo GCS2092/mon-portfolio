@@ -1,74 +1,49 @@
-import { useState, useEffect } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { personalInfo } from '../data/links'
 import { useI18n } from '../features/i18n/useI18n'
 
 export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false)
-  const [menuOpen, setMenuOpen] = useState(false)
-  const { t, toggleLang } = useI18n()
+  const { t, lang, toggleLang } = useI18n()
+  const { pathname, hash } = useLocation()
 
-  useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 20)
-    window.addEventListener('scroll', handleScroll)
-    return () => window.removeEventListener('scroll', handleScroll)
-  }, [])
+  const items = [
+    { to: '/#hero', label: lang === 'fr' ? 'Accueil' : 'Home', icon: 'M3 11l9-8 9 8M5 10v10h14V10', active: pathname === '/' && (!hash || hash === '#hero') },
+    { to: '/#projects', label: t('nav.projects'), icon: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z', active: hash === '#projects' || pathname.startsWith('/project') },
+    { to: '/frameworks', label: t('nav.frameworks'), icon: 'M12 3l9 5-9 5-9-5zM3 13l9 5 9-5', active: pathname === '/frameworks' },
+    { to: '/#contact', label: t('nav.contact'), icon: 'M3 6h18v12H3zM3 7l9 7 9-7', active: hash === '#contact' },
+  ]
+  const scrollTo = (to: string) => document.getElementById(to.split('#')[1] ?? '')?.scrollIntoView({ behavior: 'smooth' })
 
   return (
-    <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-      scrolled ? 'bg-white/90 backdrop-blur-md border-b border-[#E8E6E1]' : 'bg-transparent'
-    }`}>
-      <nav className="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
-        <Link to="/#hero" className="font-mono text-sm font-medium text-[#1A1A1A] hover:text-[#2D5BE3] transition-colors">
-          {personalInfo.name.toLowerCase().replace(' ', '.')}
-        </Link>
-        <ul className="hidden md:flex items-center gap-8">
-          <li><Link to="/#projects" className="text-sm text-[#6B6B6B] hover:text-[#1A1A1A] transition-colors">{t('nav.projects')}</Link></li>
-          <li><Link to="/frameworks" className="text-sm text-[#6B6B6B] hover:text-[#1A1A1A] transition-colors">{t('nav.frameworks')}</Link></li>
-          <li><Link to="/#contact" className="text-sm text-[#6B6B6B] hover:text-[#1A1A1A] transition-colors">{t('nav.contact')}</Link></li>
-          <li>
-            <a href={`mailto:${personalInfo.email}`}
-              className="text-sm font-medium text-[#2D5BE3] border border-[#2D5BE3] px-4 py-1.5 rounded-full hover:bg-[#2D5BE3] hover:text-white transition-all">
-              {t('nav.cta')}
-            </a>
-          </li>
-          <li>
-            <button
-              type="button"
-              onClick={toggleLang}
-              className="text-xs font-mono text-[#6B6B6B] hover:text-[#1A1A1A] transition-colors border border-[#E8E6E1] bg-white px-3 py-1.5 rounded-full"
-              aria-label="Toggle language"
-            >
-              {t('nav.lang')}
-            </button>
-          </li>
-        </ul>
+    <>
+      <header className="fixed top-3 inset-x-0 z-50 px-4 md:px-6">
+        <nav className="max-w-5xl mx-auto flex items-center justify-between gap-3 bg-white/90 backdrop-blur-md shadow-sm rounded-full px-5 py-2">
+          <Link to="/#hero" onClick={() => scrollTo('/#hero')} className="font-display font-medium">{personalInfo.name.toLowerCase().replace(' ', '.')}</Link>
+          <div className="hidden md:flex items-center gap-6 text-sm">
+            {items.slice(1).map((i) => (
+              <Link key={i.to} to={i.to} onClick={() => scrollTo(i.to)} className={i.active ? 'text-blue-600 font-medium' : 'text-slate-600 hover:text-slate-900'}>{i.label}</Link>
+            ))}
+          </div>
+          <div className="flex items-center gap-2">
+            <button type="button" onClick={toggleLang} aria-label="Toggle language" className="text-xs px-3 py-2 rounded-full bg-slate-100">{t('nav.lang')}</button>
+            <a href={`mailto:${personalInfo.email}`} className="hidden md:inline-block text-sm bg-slate-900 text-white px-4 py-2 rounded-full hover:bg-blue-600">{t('nav.cta')}</a>
+          </div>
+        </nav>
+      </header>
 
-        <button onClick={() => setMenuOpen(!menuOpen)} className="md:hidden flex flex-col gap-1.5 p-1">
-
-          <span className={`block w-5 h-px bg-[#1A1A1A] transition-all duration-300 ${menuOpen ? 'rotate-45 translate-y-2' : ''}`} />
-          <span className={`block w-5 h-px bg-[#1A1A1A] transition-all duration-300 ${menuOpen ? 'opacity-0' : ''}`} />
-          <span className={`block w-5 h-px bg-[#1A1A1A] transition-all duration-300 ${menuOpen ? '-rotate-45 -translate-y-2' : ''}`} />
-        </button>
+      <nav aria-label="Navigation" className="md:hidden fixed inset-x-3 z-50 mx-auto max-w-sm grid grid-cols-4 rounded-[28px] bg-white/95 backdrop-blur-md border border-slate-200 p-1.5 shadow-[0_8px_30px_rgba(15,23,42,0.18)]" style={{ bottom: 'calc(env(safe-area-inset-bottom) + 10px)' }}>
+        {items.some((i) => i.active) && (
+          <span aria-hidden="true" className="absolute top-1.5 bottom-1.5 left-1.5 w-[calc((100%-0.75rem)/4)] rounded-[22px] bg-slate-900 transition-transform duration-300 ease-out"
+            style={{ transform: `translateX(${items.findIndex((i) => i.active) * 100}%)` }} />
+        )}
+        {items.map((i) => (
+          <Link key={i.to} to={i.to} onClick={() => scrollTo(i.to)} aria-current={i.active ? 'page' : undefined}
+            className={`relative flex flex-col items-center gap-0.5 py-2 min-w-0 text-[11px] font-semibold transition-colors active:scale-95 ${i.active ? 'text-white' : 'text-slate-500'}`}>
+            <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={i.icon} /></svg>
+            <span className="truncate max-w-full px-1">{i.label}</span>
+          </Link>
+        ))}
       </nav>
-      {menuOpen && (
-        <div className="md:hidden bg-white border-t border-[#E8E6E1] px-6 py-6 flex flex-col gap-4">
-          <Link to="/#projects" onClick={() => setMenuOpen(false)} className="text-sm text-[#6B6B6B]">{t('nav.projects')}</Link>
-          <Link to="/frameworks" onClick={() => setMenuOpen(false)} className="text-sm text-[#6B6B6B]">{t('nav.frameworks')}</Link>
-          <Link to="/#contact" onClick={() => setMenuOpen(false)} className="text-sm text-[#6B6B6B]">{t('nav.contact')}</Link>
-          <a href={`mailto:${personalInfo.email}`} className="text-sm font-medium text-[#2D5BE3]">{t('nav.cta')} →</a>
-          <button
-            type="button"
-            onClick={() => {
-              toggleLang()
-            }}
-            className="text-xs font-mono text-[#6B6B6B] hover:text-[#1A1A1A] transition-colors border border-[#E8E6E1] bg-white px-3 py-2 rounded-full w-fit"
-          >
-            {t('nav.lang')}
-          </button>
-        </div>
-      )}
-
-    </header>
+    </>
   )
 }

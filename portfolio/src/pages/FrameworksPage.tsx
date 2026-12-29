@@ -27,56 +27,56 @@ export default function FrameworksPage() {
   }, [])
 
   return (
-    <div className="min-h-screen bg-[#FAF9F7]">
+    <div className="min-h-screen bg-slate-50">
       <section className="pt-32 pb-16 max-w-5xl mx-auto px-6">
-        <div className="inline-flex items-center gap-2 mb-6 px-3 py-1.5 rounded-full border border-[#E8E6E1] bg-white text-xs text-[#6B6B6B] font-mono">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#2D5BE3]" />
+        <div className="inline-flex items-center gap-2 mb-6 px-3 py-1.5 rounded-full border border-slate-200 bg-white text-xs text-slate-600 font-mono">
+          <span className="w-1.5 h-1.5 rounded-full bg-blue-600" />
           {lang === 'fr' ? 'Compétences & intégrations' : 'Skills & integrations'}
         </div>
-        <h1 className="text-3xl md:text-6xl font-light text-[#1A1A1A] tracking-tight mb-6">
+        <h1 className="text-3xl md:text-6xl font-display font-medium text-slate-900 tracking-tight mb-6">
           {getFrameworksHeroTitle(content, lang)}
         </h1>
-        <p className="text-[#6B6B6B] text-base md:text-lg leading-relaxed max-w-3xl">
+        <p className="text-slate-600 text-base md:text-lg leading-relaxed max-w-3xl">
           {getFrameworksHeroSubtitle(content, lang)}
         </p>
       </section>
 
       <section className="pb-24 max-w-5xl mx-auto px-6">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
-          <div className="md:col-span-3 p-6 rounded-2xl border border-[#E8E6E1] bg-white">
-            <p className="font-mono text-xs text-[#2D5BE3] mb-2">
+          <div className="md:col-span-3 p-6 rounded-3xl border border-slate-200 bg-white">
+            <p className="font-mono text-xs text-blue-600 mb-2">
               {getFrameworksHighlightsTitle(content, lang)}
             </p>
-            <p className="text-sm text-[#6B6B6B] leading-relaxed">
+            <p className="text-sm text-slate-600 leading-relaxed">
               {getFrameworksHighlightsBody(content, lang)}
             </p>
           </div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="p-6 rounded-2xl border border-[#E8E6E1] bg-white">
-            <p className="font-mono text-xs text-[#2D5BE3] mb-2">{getFrameworksReactTitle(content, lang)}</p>
-            <p className="text-sm text-[#6B6B6B] leading-relaxed">{getFrameworksReactBody(content, lang)}</p>
+          <div className="p-6 rounded-3xl border border-slate-200 bg-white">
+            <p className="font-mono text-xs text-blue-600 mb-2">{getFrameworksReactTitle(content, lang)}</p>
+            <p className="text-sm text-slate-600 leading-relaxed">{getFrameworksReactBody(content, lang)}</p>
           </div>
 
-          <div className="p-6 rounded-2xl border border-[#E8E6E1] bg-white">
-            <p className="font-mono text-xs text-[#2D5BE3] mb-2">{getFrameworksApiTitle(content, lang)}</p>
-            <p className="text-sm text-[#6B6B6B] leading-relaxed">{getFrameworksApiBody(content, lang)}</p>
+          <div className="p-6 rounded-3xl border border-slate-200 bg-white">
+            <p className="font-mono text-xs text-blue-600 mb-2">{getFrameworksApiTitle(content, lang)}</p>
+            <p className="text-sm text-slate-600 leading-relaxed">{getFrameworksApiBody(content, lang)}</p>
           </div>
 
-          <div className="p-6 rounded-2xl border border-[#E8E6E1] bg-white">
-            <p className="font-mono text-xs text-[#2D5BE3] mb-2">{getFrameworksToolingTitle(content, lang)}</p>
-            <p className="text-sm text-[#6B6B6B] leading-relaxed">{getFrameworksToolingBody(content, lang)}</p>
+          <div className="p-6 rounded-3xl border border-slate-200 bg-white">
+            <p className="font-mono text-xs text-blue-600 mb-2">{getFrameworksToolingTitle(content, lang)}</p>
+            <p className="text-sm text-slate-600 leading-relaxed">{getFrameworksToolingBody(content, lang)}</p>
           </div>
 
-          <div className="p-6 rounded-2xl border border-[#E8E6E1] bg-white">
-            <p className="font-mono text-xs text-[#2D5BE3] mb-2">{getFrameworksMobileTitle(content, lang)}</p>
-            <p className="text-sm text-[#6B6B6B] leading-relaxed">{getFrameworksMobileBody(content, lang)}</p>
+          <div className="p-6 rounded-3xl border border-slate-200 bg-white">
+            <p className="font-mono text-xs text-blue-600 mb-2">{getFrameworksMobileTitle(content, lang)}</p>
+            <p className="text-sm text-slate-600 leading-relaxed">{getFrameworksMobileBody(content, lang)}</p>
           </div>
 
-          <div className="md:col-span-2 p-6 rounded-2xl border border-[#E8E6E1] bg-white">
-            <p className="font-mono text-xs text-[#2D5BE3] mb-2">{getFrameworksNowTitle(content, lang)}</p>
-            <p className="text-sm text-[#6B6B6B] leading-relaxed">{getFrameworksNowBody(content, lang)}</p>
+          <div className="md:col-span-2 p-6 rounded-3xl border border-slate-200 bg-white">
+            <p className="font-mono text-xs text-blue-600 mb-2">{getFrameworksNowTitle(content, lang)}</p>
+            <p className="text-sm text-slate-600 leading-relaxed">{getFrameworksNowBody(content, lang)}</p>
           </div>
         </div>
       </section>

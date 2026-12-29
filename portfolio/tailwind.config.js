@@ -7,7 +7,8 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['DM Sans', 'sans-serif'],
+        sans: ['Manrope', 'sans-serif'],
+        display: ['Space Grotesk', 'sans-serif'],
         mono: ['DM Mono', 'monospace'],
       },
       colors: {

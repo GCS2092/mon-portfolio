@@ -1,4 +1,5 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
+import type { ReactNode } from 'react'
 
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
@@ -11,13 +12,17 @@ import ProjectDetailPage from './pages/ProjectDetailPage'
 import ProjectArchitecturePage from './pages/ProjectArchitecturePage'
 import AdminPage from './pages/AdminPage'
 
+function PublicOnly({ children }: { children: ReactNode }) {
+  return useLocation().pathname.startsWith('/admin') ? null : <>{children}</>
+}
+
 export default function App() {
   return (
     <BrowserRouter>
       <I18nProvider>
         <ScrollToHash />
-        <div className="relative bg-cream min-h-screen">
-          <Navbar />
+        <div className="relative bg-slate-50 min-h-screen">
+          <PublicOnly><Navbar /></PublicOnly>
 
           <main>
             <Routes>
@@ -39,7 +44,7 @@ export default function App() {
             </Routes>
           </main>
 
-          <Footer />
+          <PublicOnly><Footer /></PublicOnly>
         </div>
       </I18nProvider>
     </BrowserRouter>

@@ -44,20 +44,20 @@ function StackCard({ tech, index }: { tech: Tech; index: number }) {
       className={`transition-all duration-700 ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}
       style={{ transitionDelay: `${index * 80}ms` }}
     >
-      <div className="group p-6 rounded-2xl border border-[#E8E6E1] bg-white hover:shadow-lg hover:border-[#2D5BE3]/30 transition-all duration-300">
+      <div className="group p-6 rounded-2xl border border-slate-200 bg-white hover:shadow-lg hover:border-blue-600/30 transition-all duration-300">
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-3">
             <span className="w-3 h-3 rounded-full flex-shrink-0" style={{ backgroundColor: tech.color }} />
-            <h3 className="font-medium text-[#1A1A1A] text-base">{tech.name}</h3>
+            <h3 className="font-medium text-slate-900 text-base">{tech.name}</h3>
           </div>
-          <span className="font-mono text-xs px-2.5 py-1 rounded-full border border-[#E8E6E1] text-[#6B6B6B] bg-[#FAF9F7]">
+          <span className="font-mono text-xs px-2.5 py-1 rounded-full border border-slate-200 text-slate-600 bg-slate-50">
             {tech.role}
           </span>
         </div>
-        <p className="text-sm text-[#6B6B6B] leading-relaxed mb-4">{tech.description}</p>
-        <div className="pt-4 border-t border-[#E8E6E1]">
-          <p className="font-mono text-xs text-[#2D5BE3] mb-1.5">Comment ça fonctionne</p>
-          <p className="text-sm text-[#1A1A1A] leading-relaxed">{tech.how}</p>
+        <p className="text-sm text-slate-600 leading-relaxed mb-4">{tech.description}</p>
+        <div className="pt-4 border-t border-slate-200">
+          <p className="font-mono text-xs text-blue-600 mb-1.5">Comment ça fonctionne</p>
+          <p className="text-sm text-slate-900 leading-relaxed">{tech.how}</p>
         </div>
       </div>
     </div>
@@ -74,19 +74,19 @@ export default function ProjectDetail() {
   if (!project) {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center px-6 text-center">
-        <p className="font-mono text-sm text-[#6B6B6B] mb-4">Projet introuvable</p>
-        <Link to="/" className="text-sm text-[#2D5BE3] hover:underline">← Retour à l'accueil</Link>
+        <p className="font-mono text-sm text-slate-600 mb-4">Projet introuvable</p>
+        <Link to="/" className="text-sm text-blue-600 hover:underline">← Retour à l'accueil</Link>
       </div>
     )
   }
 
   return (
-    <div className="min-h-screen bg-[#FAF9F7]">
+    <div className="min-h-screen bg-slate-50">
       <section
         ref={heroRef}
         className={`pt-32 pb-16 max-w-5xl mx-auto px-6 transition-all duration-700 ${heroVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5'}`}
       >
-        <Link to="/#projects" className="inline-flex items-center gap-2 text-sm text-[#6B6B6B] hover:text-[#1A1A1A] transition-colors mb-10 font-mono">
+        <Link to="/#projects" className="inline-flex items-center gap-2 text-sm text-slate-600 hover:text-slate-900 transition-colors mb-10 font-mono">
           <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M19 12H5m7-7-7 7 7 7" />
           </svg>
@@ -94,10 +94,10 @@ export default function ProjectDetail() {
         </Link>
 
         <div className="flex flex-wrap items-center gap-3 mb-6">
-          <span className="font-mono text-xs text-[#2D5BE3]">{project.year}</span>
-          <span className="w-1 h-1 rounded-full bg-[#E8E6E1]" />
+          <span className="font-mono text-xs text-blue-600">{project.year}</span>
+          <span className="w-1 h-1 rounded-full bg-slate-200" />
           {project.status && (
-            <span className="inline-flex items-center gap-1.5 font-mono text-xs text-[#6B6B6B]">
+            <span className="inline-flex items-center gap-1.5 font-mono text-xs text-slate-600">
               <span
                 className={`w-1.5 h-1.5 rounded-full ${getStatusDotClasses(project.status)}`}
               />
@@ -106,18 +106,18 @@ export default function ProjectDetail() {
           )}
         </div>
 
-        <h1 className="text-4xl md:text-6xl font-light text-[#1A1A1A] tracking-tight mb-6">
+        <h1 className="text-4xl md:text-6xl font-light text-slate-900 tracking-tight mb-6">
           {project.title}
         </h1>
 
-        <p className="text-base md:text-lg text-[#6B6B6B] max-w-2xl leading-relaxed mb-8">
+        <p className="text-base md:text-lg text-slate-600 max-w-2xl leading-relaxed mb-8">
           {project.fullDescription}
         </p>
 
         {/* Tags + CTA */}
         <div className="flex flex-wrap items-center gap-3">
           {project.tags.map((tag) => (
-            <span key={tag} className="font-mono text-xs px-3 py-1.5 rounded-full border border-[#E8E6E1] bg-white text-[#6B6B6B]">
+            <span key={tag} className="font-mono text-xs px-3 py-1.5 rounded-full border border-slate-200 bg-white text-slate-600">
               {tag}
             </span>
           ))}
@@ -126,7 +126,7 @@ export default function ProjectDetail() {
           <div className="flex items-center gap-3 ml-auto">
             <Link
               to={`/project/${project.slug}/architecture`}
-              className="inline-flex items-center gap-2 border border-[#1A1A1A] text-[#1A1A1A] text-sm font-medium px-5 py-2.5 rounded-full hover:bg-[#1A1A1A] hover:text-white transition-colors"
+              className="inline-flex items-center gap-2 border border-slate-900 text-slate-900 text-sm font-medium px-5 py-2.5 rounded-full hover:bg-slate-900 hover:text-white transition-colors"
             >
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z" />
@@ -138,7 +138,7 @@ export default function ProjectDetail() {
               href={project.link}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-[#1A1A1A] text-white text-sm font-medium px-5 py-2.5 rounded-full hover:bg-[#2D5BE3] transition-colors"
+              className="inline-flex items-center gap-2 bg-slate-900 text-white text-sm font-medium px-5 py-2.5 rounded-full hover:bg-blue-600 transition-colors"
             >
               Voir le projet
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -150,20 +150,20 @@ export default function ProjectDetail() {
       </section>
 
       <div className="max-w-5xl mx-auto px-6">
-        <div className="h-px bg-[#E8E6E1]" />
+        <div className="h-px bg-slate-200" />
       </div>
 
       {/* Stack technique */}
       <section className="py-16 pb-24 max-w-5xl mx-auto px-6">
         <div className="mb-10">
           <div className="flex items-center gap-3 mb-3">
-            <span className="font-mono text-xs text-[#2D5BE3]">Stack technique</span>
-            <span className="h-px w-10 bg-[#E8E6E1]" />
+            <span className="font-mono text-xs text-blue-600">Stack technique</span>
+            <span className="h-px w-10 bg-slate-200" />
           </div>
-          <h2 className="text-2xl md:text-3xl font-light text-[#1A1A1A] tracking-tight">
+          <h2 className="text-2xl md:text-3xl font-light text-slate-900 tracking-tight">
             Les technologies utilisées
           </h2>
-          <p className="text-sm text-[#6B6B6B] mt-2 max-w-xl">
+          <p className="text-sm text-slate-600 mt-2 max-w-xl">
             Chaque technologie a un rôle précis — voici ce qu'elle fait et comment elle interagit avec le reste.
           </p>
         </div>

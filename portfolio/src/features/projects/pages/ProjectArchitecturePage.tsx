@@ -30,8 +30,8 @@ export default function ProjectArchitecturePage() {
   if (!project) {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center px-6 text-center">
-        <p className="font-mono text-sm text-[#6B6B6B] mb-4">{t('architecture.notFound')}</p>
-        <Link to="/" className="text-sm text-[#2D5BE3] hover:underline">
+        <p className="font-mono text-sm text-slate-600 mb-4">{t('architecture.notFound')}</p>
+        <Link to="/" className="text-sm text-blue-600 hover:underline">
           {t('project.backHome')}
         </Link>
       </div>
@@ -41,10 +41,10 @@ export default function ProjectArchitecturePage() {
   if (!project.architecture) {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center px-6 text-center">
-        <p className="font-mono text-sm text-[#6B6B6B] mb-4">{t('architecture.unavailable')}</p>
+        <p className="font-mono text-sm text-slate-600 mb-4">{t('architecture.unavailable')}</p>
         <Link
           to={`/project/${project.slug}`}
-          className="text-sm text-[#2D5BE3] hover:underline"
+          className="text-sm text-blue-600 hover:underline"
         >
           {t('architecture.backToProject')}
         </Link>
@@ -53,11 +53,11 @@ export default function ProjectArchitecturePage() {
   }
  
   return (
-    <div className="min-h-screen bg-[#FAF9F7]">
+    <div className="min-h-screen bg-slate-50">
       <section className="pt-32 pb-16 max-w-5xl mx-auto px-6">
         <Link
           to={`/project/${project.slug}`}
-          className="inline-flex items-center gap-2 text-sm text-[#6B6B6B] hover:text-[#1A1A1A] transition-colors mb-10 font-mono"
+          className="inline-flex items-center gap-2 text-sm text-slate-600 hover:text-slate-900 transition-colors mb-10 font-mono"
         >
           <svg
             className="w-4 h-4"
@@ -75,17 +75,17 @@ export default function ProjectArchitecturePage() {
           {t('architecture.backToProject').replace('← ', '')}
         </Link>
 
-        <h1 className="text-3xl md:text-5xl font-light text-[#1A1A1A] tracking-tight mb-6">
+        <h1 className="text-3xl md:text-5xl font-display font-medium text-slate-900 tracking-tight mb-6">
           {t('architecture.title', { title: getProjectTitle(project, lang) })}
         </h1>
 
-        <p className="text-[#6B6B6B] text-sm leading-relaxed mb-10">
+        <p className="text-slate-600 text-sm leading-relaxed mb-10">
           {getProjectArchitectureDescription(project.architecture, lang)}
         </p>
 
         <div
           ref={diagramRef}
-          className="overflow-auto bg-white p-6 rounded-2xl border border-[#E8E6E1] shadow-sm"
+          className="overflow-auto bg-white p-6 rounded-3xl border border-slate-200 shadow-sm"
         />
       </section>
     </div>
