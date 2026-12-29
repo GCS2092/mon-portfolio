@@ -39,6 +39,7 @@ const emptyProject: Project = {
 
 export default function AdminPage() {
   const navigate = useNavigate()
+  const [tab, setTab] = useState<'projects' | 'links' | 'frameworks'>('projects')
 
   const {
     projects,
@@ -357,7 +358,7 @@ export default function AdminPage() {
               Admin
             </h1>
             <p className="text-sm text-[#6B6B6B] mt-2">
-              Ajoute / modifie tes projets (stockés dans ton navigateur)
+              Gère tes projets, tes liens et ta page Frameworks
             </p>
           </div>
           <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 w-full md:w-auto">
@@ -369,19 +370,19 @@ export default function AdminPage() {
             </Link>
             <button
               onClick={() => void onReloadFromVercel()}
-              className="text-sm font-medium border border-[#1A1A1A] px-4 py-2 rounded-full hover:bg-[#1A1A1A] hover:text-white transition-colors w-full sm:w-auto"
+              className="text-sm font-medium border border-[#E8E6E1] bg-white px-4 py-2 rounded-full hover:border-[#1A1A1A] transition-colors w-full sm:w-auto"
               type="button"
             >
               Recharger Vercel
             </button>
             <button
               onClick={onExport}
-              className="text-sm font-medium border border-[#1A1A1A] px-4 py-2 rounded-full hover:bg-[#1A1A1A] hover:text-white transition-colors w-full sm:w-auto"
+              className="text-sm font-medium border border-[#E8E6E1] bg-white px-4 py-2 rounded-full hover:border-[#1A1A1A] transition-colors w-full sm:w-auto"
               type="button"
             >
               Export JSON
             </button>
-            <label className="text-sm font-medium border border-[#1A1A1A] px-4 py-2 rounded-full hover:bg-[#1A1A1A] hover:text-white transition-colors cursor-pointer w-full sm:w-auto text-center">
+            <label className="text-sm font-medium border border-[#E8E6E1] bg-white px-4 py-2 rounded-full hover:border-[#1A1A1A] transition-colors cursor-pointer w-full sm:w-auto text-center">
               Import JSON
               <input
                 type="file"
@@ -397,7 +398,17 @@ export default function AdminPage() {
           </div>
         </div>
 
-        <div className="mb-8 bg-white border border-[#E8E6E1] rounded-2xl p-5">
+        <nav className="flex gap-1 mb-6 p-1 bg-white border border-[#E8E6E1] rounded-full w-fit max-w-full overflow-x-auto">
+          {([['projects', 'Projets', projectsDirty], ['links', 'Liens', linksDirty], ['frameworks', 'Frameworks', frameworksDirty]] as const).map(([id, label, dirty]) => (
+            <button key={id} type="button" onClick={() => setTab(id)}
+              className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${tab === id ? 'bg-[#1A1A1A] text-white' : 'text-[#6B6B6B] hover:text-[#1A1A1A]'}`}>
+              {label}
+              {dirty && <span title="Modifs non publiées" className="ml-2 inline-block w-2 h-2 rounded-full bg-amber-500" />}
+            </button>
+          ))}
+        </nav>
+
+        <div className={tab === 'projects' ? 'mb-6 bg-white border border-[#E8E6E1] rounded-2xl p-5 shadow-sm' : 'hidden'}>
           <div className="flex flex-col md:flex-row md:items-end gap-4 justify-between">
             <div className="flex-1">
               <div className="text-sm font-mono text-[#6B6B6B] mb-2">Publication Vercel (KV)</div>
@@ -424,12 +435,12 @@ export default function AdminPage() {
               <button
                 type="button"
                 onClick={() => void onPublishToVercel()}
-                className="text-sm font-medium bg-[#1A1A1A] text-white px-5 py-2.5 rounded-full hover:bg-[#2D5BE3] transition-colors w-full sm:w-auto"
+                className="text-sm font-medium bg-[#2D5BE3] text-white px-5 py-2.5 rounded-full hover:bg-[#1A1A1A] transition-colors w-full sm:w-auto"
               >
                 Publier sur Vercel
               </button>
               {publishState.status === 'loading' && (
-                <span className="text-xs font-mono text-[#6B6B6B]">…</span>
+                <span className="text-xs font-medium text-[#6B6B6B]">…</span>
               )}
               {publishState.status === 'success' && (
                 <span className="text-xs font-mono text-green-600">OK</span>
@@ -441,9 +452,9 @@ export default function AdminPage() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div className={`grid grid-cols-1 gap-6 ${tab === 'projects' ? 'lg:grid-cols-3' : 'w-full max-w-3xl mx-auto'}`}>
           <div className="lg:col-span-1">
-            <div className="bg-white border border-[#E8E6E1] rounded-2xl p-5">
+            <div className={tab === 'projects' ? 'bg-white border border-[#E8E6E1] rounded-2xl p-5 shadow-sm' : 'hidden'}>
               <div className="flex items-center justify-between mb-4">
                 <h2 className="text-sm font-mono text-[#6B6B6B]">Projets</h2>
                 <button
@@ -476,7 +487,7 @@ export default function AdminPage() {
                 <button
                   type="button"
                   onClick={() => {
-                    resetToDefault()
+                    if (!window.confirm('Remettre les projets par défaut ?')) return; resetToDefault()
                     startNew()
                     setProjectsDirty(true)
                     void publishProjectsIfNeeded()
@@ -488,7 +499,7 @@ export default function AdminPage() {
               </div>
             </div>
 
-            <div className="bg-white border border-[#E8E6E1] rounded-2xl p-5 mt-6">
+            <div className={tab === 'links' ? 'bg-white border border-[#E8E6E1] rounded-2xl p-6 shadow-sm' : 'hidden'}>
               <div className="flex items-center justify-between mb-4">
                 <h2 className="text-sm font-mono text-[#6B6B6B]">Liens</h2>
                 <button
@@ -512,7 +523,7 @@ export default function AdminPage() {
                         </div>
                         <button
                           type="button"
-                          onClick={() => onLinksDelete(l.id)}
+                          onClick={() => { if (window.confirm('Supprimer ce lien ?')) onLinksDelete(l.id) }}
                           className="text-xs font-mono text-red-600 hover:underline"
                         >
                           Supprimer
@@ -521,19 +532,19 @@ export default function AdminPage() {
 
                       <div className="mt-3 flex flex-col gap-2">
                         <label className="flex flex-col gap-1">
-                          <span className="text-xs font-mono text-[#6B6B6B]">Label</span>
+                          <span className="text-xs font-medium text-[#6B6B6B]">Label</span>
                           <input
                             value={l.label}
                             onChange={(e) => onLinksUpdate(l.id, { label: e.target.value })}
-                            className="px-3 py-2 rounded-xl border border-[#E8E6E1] bg-white focus:outline-none focus:ring-2 focus:ring-[#2D5BE3]/30"
+                            className="px-3 py-2 rounded-xl border border-[#E8E6E1] bg-white focus:outline-none focus:ring-2 focus:ring-[#2D5BE3]/20 focus:border-[#2D5BE3] transition"
                           />
                         </label>
                         <label className="flex flex-col gap-1">
-                          <span className="text-xs font-mono text-[#6B6B6B]">URL</span>
+                          <span className="text-xs font-medium text-[#6B6B6B]">URL</span>
                           <input
                             value={l.url}
                             onChange={(e) => onLinksUpdate(l.id, { url: e.target.value })}
-                            className="px-3 py-2 rounded-xl border border-[#E8E6E1] bg-white focus:outline-none focus:ring-2 focus:ring-[#2D5BE3]/30"
+                            className="px-3 py-2 rounded-xl border border-[#E8E6E1] bg-white focus:outline-none focus:ring-2 focus:ring-[#2D5BE3]/20 focus:border-[#2D5BE3] transition"
                             placeholder="https://..."
                           />
                         </label>
@@ -547,19 +558,19 @@ export default function AdminPage() {
                 <button
                   type="button"
                   onClick={() => void onLinksReload()}
-                  className="text-sm font-medium border border-[#1A1A1A] px-4 py-2 rounded-full hover:bg-[#1A1A1A] hover:text-white transition-colors w-full sm:w-auto"
+                  className="text-sm font-medium border border-[#E8E6E1] bg-white px-4 py-2 rounded-full hover:border-[#1A1A1A] transition-colors w-full sm:w-auto"
                 >
                   Recharger
                 </button>
                 <button
                   type="button"
                   onClick={() => void onLinksPublish()}
-                  className="text-sm font-medium bg-[#1A1A1A] text-white px-4 py-2 rounded-full hover:bg-[#2D5BE3] transition-colors w-full sm:w-auto"
+                  className="text-sm font-medium bg-[#2D5BE3] text-white px-4 py-2 rounded-full hover:bg-[#1A1A1A] transition-colors w-full sm:w-auto"
                 >
                   Publier
                 </button>
                 {linksState.status === 'loading' && (
-                  <span className="text-xs font-mono text-[#6B6B6B]">…</span>
+                  <span className="text-xs font-medium text-[#6B6B6B]">…</span>
                 )}
                 {linksState.status === 'success' && (
                   <span className="text-xs font-mono text-green-600">OK</span>
@@ -573,7 +584,7 @@ export default function AdminPage() {
               </div>
             </div>
 
-            <div className="bg-white border border-[#E8E6E1] rounded-2xl p-5 mt-6">
+            <div className={tab === 'frameworks' ? 'bg-white border border-[#E8E6E1] rounded-2xl p-6 shadow-sm' : 'hidden'}>
               <div className="flex items-center justify-between mb-4">
                 <h2 className="text-sm font-mono text-[#6B6B6B]">Frameworks</h2>
                 <label className="flex items-center gap-2 text-xs font-mono text-[#6B6B6B]">
@@ -589,43 +600,43 @@ export default function AdminPage() {
 
               <div className="flex flex-col gap-3">
                 <label className="flex flex-col gap-1">
-                  <span className="text-xs font-mono text-[#6B6B6B]">Titre (Hero)</span>
+                  <span className="text-xs font-medium text-[#6B6B6B]">Titre (Hero)</span>
                   <input
                     value={frameworksContent.heroTitle}
                     onChange={(e) => updateFrameworks({ heroTitle: e.target.value })}
-                    className="px-3 py-2 rounded-xl border border-[#E8E6E1] bg-white focus:outline-none focus:ring-2 focus:ring-[#2D5BE3]/30"
+                    className="px-3 py-2 rounded-xl border border-[#E8E6E1] bg-white focus:outline-none focus:ring-2 focus:ring-[#2D5BE3]/20 focus:border-[#2D5BE3] transition"
                   />
                 </label>
 
                 {showFrameworksEnglishFields && (
                   <label className="flex flex-col gap-1">
-                    <span className="text-xs font-mono text-[#6B6B6B]">Titre (Hero) (EN)</span>
+                    <span className="text-xs font-medium text-[#6B6B6B]">Titre (Hero) (EN)</span>
                     <input
                       value={frameworksContent.heroTitleEn ?? ''}
                       onChange={(e) => updateFrameworks({ heroTitleEn: e.target.value })}
-                      className="px-3 py-2 rounded-xl border border-[#E8E6E1] bg-white focus:outline-none focus:ring-2 focus:ring-[#2D5BE3]/30"
+                      className="px-3 py-2 rounded-xl border border-[#E8E6E1] bg-white focus:outline-none focus:ring-2 focus:ring-[#2D5BE3]/20 focus:border-[#2D5BE3] transition"
                     />
                   </label>
                 )}
 
                 <label className="flex flex-col gap-1">
-                  <span className="text-xs font-mono text-[#6B6B6B]">Sous-titre (Hero)</span>
+                  <span className="text-xs font-medium text-[#6B6B6B]">Sous-titre (Hero)</span>
                   <textarea
                     value={frameworksContent.heroSubtitle}
                     onChange={(e) => updateFrameworks({ heroSubtitle: e.target.value })}
                     rows={4}
-                    className="px-3 py-2 rounded-xl border border-[#E8E6E1] bg-white focus:outline-none focus:ring-2 focus:ring-[#2D5BE3]/30"
+                    className="px-3 py-2 rounded-xl border border-[#E8E6E1] bg-white focus:outline-none focus:ring-2 focus:ring-[#2D5BE3]/20 focus:border-[#2D5BE3] transition"
                   />
                 </label>
 
                 {showFrameworksEnglishFields && (
                   <label className="flex flex-col gap-1">
-                    <span className="text-xs font-mono text-[#6B6B6B]">Sous-titre (Hero) (EN)</span>
+                    <span className="text-xs font-medium text-[#6B6B6B]">Sous-titre (Hero) (EN)</span>
                     <textarea
                       value={frameworksContent.heroSubtitleEn ?? ''}
                       onChange={(e) => updateFrameworks({ heroSubtitleEn: e.target.value })}
                       rows={4}
-                      className="px-3 py-2 rounded-xl border border-[#E8E6E1] bg-white focus:outline-none focus:ring-2 focus:ring-[#2D5BE3]/30"
+                      className="px-3 py-2 rounded-xl border border-[#E8E6E1] bg-white focus:outline-none focus:ring-2 focus:ring-[#2D5BE3]/20 focus:border-[#2D5BE3] transition"
                     />
                   </label>
                 )}
@@ -633,43 +644,43 @@ export default function AdminPage() {
                 <div className="pt-3 border-t border-[#E8E6E1]" />
 
                 <label className="flex flex-col gap-1">
-                  <span className="text-xs font-mono text-[#6B6B6B]">Bloc — Highlights (titre)</span>
+                  <span className="text-xs font-medium text-[#6B6B6B]">Bloc — Highlights (titre)</span>
                   <input
                     value={frameworksContent.highlightsTitle}
                     onChange={(e) => updateFrameworks({ highlightsTitle: e.target.value })}
-                    className="px-3 py-2 rounded-xl border border-[#E8E6E1] bg-white focus:outline-none focus:ring-2 focus:ring-[#2D5BE3]/30"
+                    className="px-3 py-2 rounded-xl border border-[#E8E6E1] bg-white focus:outline-none focus:ring-2 focus:ring-[#2D5BE3]/20 focus:border-[#2D5BE3] transition"
                   />
                 </label>
 
                 {showFrameworksEnglishFields && (
                   <label className="flex flex-col gap-1">
-                    <span className="text-xs font-mono text-[#6B6B6B]">Bloc — Highlights (titre) (EN)</span>
+                    <span className="text-xs font-medium text-[#6B6B6B]">Bloc — Highlights (titre) (EN)</span>
                     <input
                       value={frameworksContent.highlightsTitleEn ?? ''}
                       onChange={(e) => updateFrameworks({ highlightsTitleEn: e.target.value })}
-                      className="px-3 py-2 rounded-xl border border-[#E8E6E1] bg-white focus:outline-none focus:ring-2 focus:ring-[#2D5BE3]/30"
+                      className="px-3 py-2 rounded-xl border border-[#E8E6E1] bg-white focus:outline-none focus:ring-2 focus:ring-[#2D5BE3]/20 focus:border-[#2D5BE3] transition"
                     />
                   </label>
                 )}
 
                 <label className="flex flex-col gap-1">
-                  <span className="text-xs font-mono text-[#6B6B6B]">Bloc — Highlights (texte)</span>
+                  <span className="text-xs font-medium text-[#6B6B6B]">Bloc — Highlights (texte)</span>
                   <textarea
                     value={frameworksContent.highlightsBody}
                     onChange={(e) => updateFrameworks({ highlightsBody: e.target.value })}
                     rows={4}
-                    className="px-3 py-2 rounded-xl border border-[#E8E6E1] bg-white focus:outline-none focus:ring-2 focus:ring-[#2D5BE3]/30"
+                    className="px-3 py-2 rounded-xl border border-[#E8E6E1] bg-white focus:outline-none focus:ring-2 focus:ring-[#2D5BE3]/20 focus:border-[#2D5BE3] transition"
                   />
                 </label>
 
                 {showFrameworksEnglishFields && (
                   <label className="flex flex-col gap-1">
-                    <span className="text-xs font-mono text-[#6B6B6B]">Bloc — Highlights (texte) (EN)</span>
+                    <span className="text-xs font-medium text-[#6B6B6B]">Bloc — Highlights (texte) (EN)</span>
                     <textarea
                       value={frameworksContent.highlightsBodyEn ?? ''}
                       onChange={(e) => updateFrameworks({ highlightsBodyEn: e.target.value })}
                       rows={4}
-                      className="px-3 py-2 rounded-xl border border-[#E8E6E1] bg-white focus:outline-none focus:ring-2 focus:ring-[#2D5BE3]/30"
+                      className="px-3 py-2 rounded-xl border border-[#E8E6E1] bg-white focus:outline-none focus:ring-2 focus:ring-[#2D5BE3]/20 focus:border-[#2D5BE3] transition"
                     />
                   </label>
                 )}
@@ -679,19 +690,19 @@ export default function AdminPage() {
                 <button
                   type="button"
                   onClick={() => void onFrameworksReload()}
-                  className="text-sm font-medium border border-[#1A1A1A] px-4 py-2 rounded-full hover:bg-[#1A1A1A] hover:text-white transition-colors w-full sm:w-auto"
+                  className="text-sm font-medium border border-[#E8E6E1] bg-white px-4 py-2 rounded-full hover:border-[#1A1A1A] transition-colors w-full sm:w-auto"
                 >
                   Recharger
                 </button>
                 <button
                   type="button"
                   onClick={() => void onFrameworksPublish()}
-                  className="text-sm font-medium bg-[#1A1A1A] text-white px-4 py-2 rounded-full hover:bg-[#2D5BE3] transition-colors w-full sm:w-auto"
+                  className="text-sm font-medium bg-[#2D5BE3] text-white px-4 py-2 rounded-full hover:bg-[#1A1A1A] transition-colors w-full sm:w-auto"
                 >
                   Publier
                 </button>
                 {frameworksState.status === 'loading' && (
-                  <span className="text-xs font-mono text-[#6B6B6B]">…</span>
+                  <span className="text-xs font-medium text-[#6B6B6B]">…</span>
                 )}
                 {frameworksState.status === 'success' && (
                   <span className="text-xs font-mono text-green-600">OK</span>
@@ -712,7 +723,7 @@ export default function AdminPage() {
             </div>
           </div>
 
-          <div className="lg:col-span-2">
+          <div className={tab === 'projects' ? 'lg:col-span-2' : 'hidden'}>
             <div className="bg-white border border-[#E8E6E1] rounded-2xl p-6">
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-6">
                 <h2 className="text-lg font-medium text-[#1A1A1A]">
@@ -731,7 +742,7 @@ export default function AdminPage() {
                   {editingProject && (
                     <button
                       type="button"
-                      onClick={onDelete}
+                      onClick={() => { if (window.confirm('Supprimer ce projet ?')) onDelete() }}
                       className="text-sm font-medium border border-red-500 text-red-600 px-4 py-2 rounded-full hover:bg-red-50 transition-colors w-full sm:w-auto"
                     >
                       Supprimer
@@ -740,7 +751,7 @@ export default function AdminPage() {
                   <button
                     type="button"
                     onClick={onSave}
-                    className="text-sm font-medium bg-[#1A1A1A] text-white px-5 py-2.5 rounded-full hover:bg-[#2D5BE3] transition-colors w-full sm:w-auto"
+                    className="text-sm font-medium bg-[#2D5BE3] text-white px-5 py-2.5 rounded-full hover:bg-[#1A1A1A] transition-colors w-full sm:w-auto"
                   >
                     Enregistrer
                   </button>
@@ -748,7 +759,7 @@ export default function AdminPage() {
                   <button
                     type="button"
                     onClick={onSaveAndPreview}
-                    className="text-sm font-medium border border-[#1A1A1A] px-5 py-2.5 rounded-full hover:bg-[#1A1A1A] hover:text-white transition-colors w-full sm:w-auto"
+                    className="text-sm font-medium border border-[#E8E6E1] bg-white px-5 py-2.5 rounded-full hover:border-[#1A1A1A] transition-colors w-full sm:w-auto"
                   >
                     Enregistrer & prévisualiser
                   </button>
@@ -757,139 +768,139 @@ export default function AdminPage() {
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <label className="flex flex-col gap-1">
-                  <span className="text-xs font-mono text-[#6B6B6B]">Titre</span>
+                  <span className="text-xs font-medium text-[#6B6B6B]">Titre</span>
                   <input
                     value={draft.title}
                     onChange={(e) => setDraft((d) => ({ ...d, title: e.target.value }))}
-                    className="px-4 py-3 rounded-xl border border-[#E8E6E1] bg-[#FAF9F7] focus:outline-none focus:ring-2 focus:ring-[#2D5BE3]/30"
+                    className="px-4 py-3 rounded-xl border border-[#E8E6E1] bg-[#FAF9F7] focus:outline-none focus:ring-2 focus:ring-[#2D5BE3]/20 focus:border-[#2D5BE3] transition"
                   />
                 </label>
 
                 {showEnglishFields && (
                   <label className="flex flex-col gap-1">
-                    <span className="text-xs font-mono text-[#6B6B6B]">Titre (EN)</span>
+                    <span className="text-xs font-medium text-[#6B6B6B]">Titre (EN)</span>
                     <input
                       value={draft.titleEn ?? ''}
                       onChange={(e) =>
                         setDraft((d) => ({ ...d, titleEn: e.target.value }))
                       }
-                      className="px-4 py-3 rounded-xl border border-[#E8E6E1] bg-[#FAF9F7] focus:outline-none focus:ring-2 focus:ring-[#2D5BE3]/30"
+                      className="px-4 py-3 rounded-xl border border-[#E8E6E1] bg-[#FAF9F7] focus:outline-none focus:ring-2 focus:ring-[#2D5BE3]/20 focus:border-[#2D5BE3] transition"
                     />
                   </label>
                 )}
 
                 <label className="flex flex-col gap-1">
-                  <span className="text-xs font-mono text-[#6B6B6B]">Slug</span>
+                  <span className="text-xs font-medium text-[#6B6B6B]">Slug</span>
                   <input
                     value={draft.slug}
                     onChange={(e) => setDraft((d) => ({ ...d, slug: e.target.value }))}
-                    className="px-4 py-3 rounded-xl border border-[#E8E6E1] bg-[#FAF9F7] focus:outline-none focus:ring-2 focus:ring-[#2D5BE3]/30"
+                    className="px-4 py-3 rounded-xl border border-[#E8E6E1] bg-[#FAF9F7] focus:outline-none focus:ring-2 focus:ring-[#2D5BE3]/20 focus:border-[#2D5BE3] transition"
                     placeholder="ex: basketblog"
                   />
                 </label>
 
                 <label className="flex flex-col gap-1">
-                  <span className="text-xs font-mono text-[#6B6B6B]">Année</span>
+                  <span className="text-xs font-medium text-[#6B6B6B]">Année</span>
                   <input
                     value={draft.year}
                     onChange={(e) => setDraft((d) => ({ ...d, year: e.target.value }))}
-                    className="px-4 py-3 rounded-xl border border-[#E8E6E1] bg-[#FAF9F7] focus:outline-none focus:ring-2 focus:ring-[#2D5BE3]/30"
+                    className="px-4 py-3 rounded-xl border border-[#E8E6E1] bg-[#FAF9F7] focus:outline-none focus:ring-2 focus:ring-[#2D5BE3]/20 focus:border-[#2D5BE3] transition"
                   />
                 </label>
 
                 <label className="flex flex-col gap-1">
-                  <span className="text-xs font-mono text-[#6B6B6B]">Statut</span>
+                  <span className="text-xs font-medium text-[#6B6B6B]">Statut</span>
                   <input
                     value={draft.status ?? ''}
                     onChange={(e) => setDraft((d) => ({ ...d, status: e.target.value }))}
-                    className="px-4 py-3 rounded-xl border border-[#E8E6E1] bg-[#FAF9F7] focus:outline-none focus:ring-2 focus:ring-[#2D5BE3]/30"
+                    className="px-4 py-3 rounded-xl border border-[#E8E6E1] bg-[#FAF9F7] focus:outline-none focus:ring-2 focus:ring-[#2D5BE3]/20 focus:border-[#2D5BE3] transition"
                     placeholder="En production / En développement / Maintenance..."
                   />
                 </label>
 
                 <label className="flex flex-col gap-1">
-                  <span className="text-xs font-mono text-[#6B6B6B]">Lien externe</span>
+                  <span className="text-xs font-medium text-[#6B6B6B]">Lien externe</span>
                   <input
                     value={draft.link}
                     onChange={(e) => setDraft((d) => ({ ...d, link: e.target.value }))}
-                    className="px-4 py-3 rounded-xl border border-[#E8E6E1] bg-[#FAF9F7] focus:outline-none focus:ring-2 focus:ring-[#2D5BE3]/30"
+                    className="px-4 py-3 rounded-xl border border-[#E8E6E1] bg-[#FAF9F7] focus:outline-none focus:ring-2 focus:ring-[#2D5BE3]/20 focus:border-[#2D5BE3] transition"
                     placeholder="https://..."
                   />
                 </label>
 
                 <label className="flex flex-col gap-1">
-                  <span className="text-xs font-mono text-[#6B6B6B]">Repo Git</span>
+                  <span className="text-xs font-medium text-[#6B6B6B]">Repo Git</span>
                   <input
                     value={draft.repoUrl ?? ''}
                     onChange={(e) => setDraft((d) => ({ ...d, repoUrl: e.target.value }))}
-                    className="px-4 py-3 rounded-xl border border-[#E8E6E1] bg-[#FAF9F7] focus:outline-none focus:ring-2 focus:ring-[#2D5BE3]/30"
+                    className="px-4 py-3 rounded-xl border border-[#E8E6E1] bg-[#FAF9F7] focus:outline-none focus:ring-2 focus:ring-[#2D5BE3]/20 focus:border-[#2D5BE3] transition"
                     placeholder="https://github.com/..."
                   />
                 </label>
 
                 <label className="flex flex-col gap-1 md:col-span-2">
-                  <span className="text-xs font-mono text-[#6B6B6B]">Description courte</span>
+                  <span className="text-xs font-medium text-[#6B6B6B]">Description courte</span>
                   <textarea
                     value={draft.shortDescription}
                     onChange={(e) =>
                       setDraft((d) => ({ ...d, shortDescription: e.target.value }))
                     }
                     rows={2}
-                    className="px-4 py-3 rounded-xl border border-[#E8E6E1] bg-[#FAF9F7] focus:outline-none focus:ring-2 focus:ring-[#2D5BE3]/30"
+                    className="px-4 py-3 rounded-xl border border-[#E8E6E1] bg-[#FAF9F7] focus:outline-none focus:ring-2 focus:ring-[#2D5BE3]/20 focus:border-[#2D5BE3] transition"
                   />
                 </label>
 
                 {showEnglishFields && (
                   <label className="flex flex-col gap-1 md:col-span-2">
-                    <span className="text-xs font-mono text-[#6B6B6B]">Description courte (EN)</span>
+                    <span className="text-xs font-medium text-[#6B6B6B]">Description courte (EN)</span>
                     <textarea
                       value={draft.shortDescriptionEn ?? ''}
                       onChange={(e) =>
                         setDraft((d) => ({ ...d, shortDescriptionEn: e.target.value }))
                       }
                       rows={2}
-                      className="px-4 py-3 rounded-xl border border-[#E8E6E1] bg-[#FAF9F7] focus:outline-none focus:ring-2 focus:ring-[#2D5BE3]/30"
+                      className="px-4 py-3 rounded-xl border border-[#E8E6E1] bg-[#FAF9F7] focus:outline-none focus:ring-2 focus:ring-[#2D5BE3]/20 focus:border-[#2D5BE3] transition"
                     />
                   </label>
                 )}
 
                 <label className="flex flex-col gap-1 md:col-span-2">
-                  <span className="text-xs font-mono text-[#6B6B6B]">Description complète</span>
+                  <span className="text-xs font-medium text-[#6B6B6B]">Description complète</span>
                   <textarea
                     value={draft.fullDescription}
                     onChange={(e) =>
                       setDraft((d) => ({ ...d, fullDescription: e.target.value }))
                     }
                     rows={5}
-                    className="px-4 py-3 rounded-xl border border-[#E8E6E1] bg-[#FAF9F7] focus:outline-none focus:ring-2 focus:ring-[#2D5BE3]/30"
+                    className="px-4 py-3 rounded-xl border border-[#E8E6E1] bg-[#FAF9F7] focus:outline-none focus:ring-2 focus:ring-[#2D5BE3]/20 focus:border-[#2D5BE3] transition"
                   />
                 </label>
 
                 {showEnglishFields && (
                   <label className="flex flex-col gap-1 md:col-span-2">
-                    <span className="text-xs font-mono text-[#6B6B6B]">Description complète (EN)</span>
+                    <span className="text-xs font-medium text-[#6B6B6B]">Description complète (EN)</span>
                     <textarea
                       value={draft.fullDescriptionEn ?? ''}
                       onChange={(e) =>
                         setDraft((d) => ({ ...d, fullDescriptionEn: e.target.value }))
                       }
                       rows={5}
-                      className="px-4 py-3 rounded-xl border border-[#E8E6E1] bg-[#FAF9F7] focus:outline-none focus:ring-2 focus:ring-[#2D5BE3]/30"
+                      className="px-4 py-3 rounded-xl border border-[#E8E6E1] bg-[#FAF9F7] focus:outline-none focus:ring-2 focus:ring-[#2D5BE3]/20 focus:border-[#2D5BE3] transition"
                     />
                   </label>
                 )}
 
                 <label className="flex flex-col gap-1 md:col-span-2">
-                  <span className="text-xs font-mono text-[#6B6B6B]">Tags (séparés par virgules)</span>
+                  <span className="text-xs font-medium text-[#6B6B6B]">Tags (séparés par virgules)</span>
                   <input
                     value={draft.tags.join(', ')}
                     onChange={(e) =>
                       setDraft((d) => ({
                         ...d,
-                        tags: e.target.value.split(',').map((t) => t.trim()),
+                        tags: e.target.value.split(',').map((t) => t.trimStart()),
                       }))
                     }
-                    className="px-4 py-3 rounded-xl border border-[#E8E6E1] bg-[#FAF9F7] focus:outline-none focus:ring-2 focus:ring-[#2D5BE3]/30"
+                    className="px-4 py-3 rounded-xl border border-[#E8E6E1] bg-[#FAF9F7] focus:outline-none focus:ring-2 focus:ring-[#2D5BE3]/20 focus:border-[#2D5BE3] transition"
                   />
                 </label>
               </div>
@@ -928,13 +939,13 @@ export default function AdminPage() {
                 <div className="grid grid-cols-1 gap-4">
                   {(draft.stack ?? []).map((tech, idx) => (
                     <div
-                      key={`${tech.name}-${idx}`}
+                      key={idx}
                       className="p-4 rounded-2xl border border-[#E8E6E1] bg-[#FAF9F7]"
                     >
                       <div className="flex items-start justify-between gap-4 mb-3">
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-3 flex-1">
                           <label className="flex flex-col gap-1">
-                            <span className="text-xs font-mono text-[#6B6B6B]">Nom</span>
+                            <span className="text-xs font-medium text-[#6B6B6B]">Nom</span>
                             <input
                               value={tech.name}
                               onChange={(e) =>
@@ -945,13 +956,13 @@ export default function AdminPage() {
                                   ),
                                 }))
                               }
-                              className="px-3 py-2 rounded-xl border border-[#E8E6E1] bg-white focus:outline-none focus:ring-2 focus:ring-[#2D5BE3]/30"
+                              className="px-3 py-2 rounded-xl border border-[#E8E6E1] bg-white focus:outline-none focus:ring-2 focus:ring-[#2D5BE3]/20 focus:border-[#2D5BE3] transition"
                               placeholder="ex: TypeScript"
                             />
                           </label>
 
                           <label className="flex flex-col gap-1">
-                            <span className="text-xs font-mono text-[#6B6B6B]">Rôle</span>
+                            <span className="text-xs font-medium text-[#6B6B6B]">Rôle</span>
                             <input
                               value={tech.role}
                               onChange={(e) =>
@@ -962,13 +973,13 @@ export default function AdminPage() {
                                   ),
                                 }))
                               }
-                              className="px-3 py-2 rounded-xl border border-[#E8E6E1] bg-white focus:outline-none focus:ring-2 focus:ring-[#2D5BE3]/30"
+                              className="px-3 py-2 rounded-xl border border-[#E8E6E1] bg-white focus:outline-none focus:ring-2 focus:ring-[#2D5BE3]/20 focus:border-[#2D5BE3] transition"
                               placeholder="Frontend / Backend / DB..."
                             />
                           </label>
 
                           <label className="flex flex-col gap-1">
-                            <span className="text-xs font-mono text-[#6B6B6B]">Couleur (hex)</span>
+                            <span className="text-xs font-medium text-[#6B6B6B]">Couleur (hex)</span>
                             <input
                               value={tech.color}
                               onChange={(e) =>
@@ -979,7 +990,7 @@ export default function AdminPage() {
                                   ),
                                 }))
                               }
-                              className="px-3 py-2 rounded-xl border border-[#E8E6E1] bg-white focus:outline-none focus:ring-2 focus:ring-[#2D5BE3]/30 font-mono"
+                              className="px-3 py-2 rounded-xl border border-[#E8E6E1] bg-white focus:outline-none focus:ring-2 focus:ring-[#2D5BE3]/20 focus:border-[#2D5BE3] transition font-mono"
                               placeholder="#3178C6"
                             />
                           </label>
@@ -1002,7 +1013,7 @@ export default function AdminPage() {
                       {showEnglishFields && (
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mb-3">
                           <label className="flex flex-col gap-1">
-                            <span className="text-xs font-mono text-[#6B6B6B]">Rôle (EN)</span>
+                            <span className="text-xs font-medium text-[#6B6B6B]">Rôle (EN)</span>
                             <input
                               value={tech.roleEn ?? ''}
                               onChange={(e) =>
@@ -1013,14 +1024,14 @@ export default function AdminPage() {
                                   ),
                                 }))
                               }
-                              className="px-3 py-2 rounded-xl border border-[#E8E6E1] bg-white focus:outline-none focus:ring-2 focus:ring-[#2D5BE3]/30"
+                              className="px-3 py-2 rounded-xl border border-[#E8E6E1] bg-white focus:outline-none focus:ring-2 focus:ring-[#2D5BE3]/20 focus:border-[#2D5BE3] transition"
                             />
                           </label>
                         </div>
                       )}
 
                       <label className="flex flex-col gap-1 mb-3">
-                        <span className="text-xs font-mono text-[#6B6B6B]">Description</span>
+                        <span className="text-xs font-medium text-[#6B6B6B]">Description</span>
                         <textarea
                           value={tech.description}
                           onChange={(e) =>
@@ -1032,13 +1043,13 @@ export default function AdminPage() {
                             }))
                           }
                           rows={2}
-                          className="px-3 py-2 rounded-xl border border-[#E8E6E1] bg-white focus:outline-none focus:ring-2 focus:ring-[#2D5BE3]/30"
+                          className="px-3 py-2 rounded-xl border border-[#E8E6E1] bg-white focus:outline-none focus:ring-2 focus:ring-[#2D5BE3]/20 focus:border-[#2D5BE3] transition"
                         />
                       </label>
 
                       {showEnglishFields && (
                         <label className="flex flex-col gap-1 mb-3">
-                          <span className="text-xs font-mono text-[#6B6B6B]">Description (EN)</span>
+                          <span className="text-xs font-medium text-[#6B6B6B]">Description (EN)</span>
                           <textarea
                             value={tech.descriptionEn ?? ''}
                             onChange={(e) =>
@@ -1050,13 +1061,13 @@ export default function AdminPage() {
                               }))
                             }
                             rows={2}
-                            className="px-3 py-2 rounded-xl border border-[#E8E6E1] bg-white focus:outline-none focus:ring-2 focus:ring-[#2D5BE3]/30"
+                            className="px-3 py-2 rounded-xl border border-[#E8E6E1] bg-white focus:outline-none focus:ring-2 focus:ring-[#2D5BE3]/20 focus:border-[#2D5BE3] transition"
                           />
                         </label>
                       )}
 
                       <label className="flex flex-col gap-1 mb-3">
-                        <span className="text-xs font-mono text-[#6B6B6B]">Comment ça fonctionne</span>
+                        <span className="text-xs font-medium text-[#6B6B6B]">Comment ça fonctionne</span>
                         <textarea
                           value={tech.how}
                           onChange={(e) =>
@@ -1068,13 +1079,13 @@ export default function AdminPage() {
                             }))
                           }
                           rows={2}
-                          className="px-3 py-2 rounded-xl border border-[#E8E6E1] bg-white focus:outline-none focus:ring-2 focus:ring-[#2D5BE3]/30"
+                          className="px-3 py-2 rounded-xl border border-[#E8E6E1] bg-white focus:outline-none focus:ring-2 focus:ring-[#2D5BE3]/20 focus:border-[#2D5BE3] transition"
                         />
                       </label>
 
                       {showEnglishFields && (
                         <label className="flex flex-col gap-1">
-                          <span className="text-xs font-mono text-[#6B6B6B]">Comment ça fonctionne (EN)</span>
+                          <span className="text-xs font-medium text-[#6B6B6B]">Comment ça fonctionne (EN)</span>
                           <textarea
                             value={tech.howEn ?? ''}
                             onChange={(e) =>
@@ -1086,7 +1097,7 @@ export default function AdminPage() {
                               }))
                             }
                             rows={2}
-                            className="px-3 py-2 rounded-xl border border-[#E8E6E1] bg-white focus:outline-none focus:ring-2 focus:ring-[#2D5BE3]/30"
+                            className="px-3 py-2 rounded-xl border border-[#E8E6E1] bg-white focus:outline-none focus:ring-2 focus:ring-[#2D5BE3]/20 focus:border-[#2D5BE3] transition"
                           />
                         </label>
                       )}
@@ -1102,7 +1113,7 @@ export default function AdminPage() {
 
                 <div className="grid grid-cols-1 gap-4">
                   <label className="flex flex-col gap-1">
-                    <span className="text-xs font-mono text-[#6B6B6B]">Texte</span>
+                    <span className="text-xs font-medium text-[#6B6B6B]">Texte</span>
                     <textarea
                       value={draft.architecture?.description ?? ''}
                       onChange={(e) =>
@@ -1116,13 +1127,13 @@ export default function AdminPage() {
                         }))
                       }
                       rows={3}
-                      className="px-4 py-3 rounded-xl border border-[#E8E6E1] bg-[#FAF9F7] focus:outline-none focus:ring-2 focus:ring-[#2D5BE3]/30"
+                      className="px-4 py-3 rounded-xl border border-[#E8E6E1] bg-[#FAF9F7] focus:outline-none focus:ring-2 focus:ring-[#2D5BE3]/20 focus:border-[#2D5BE3] transition"
                     />
                   </label>
 
                   {showEnglishFields && (
                     <label className="flex flex-col gap-1">
-                      <span className="text-xs font-mono text-[#6B6B6B]">Texte (EN)</span>
+                      <span className="text-xs font-medium text-[#6B6B6B]">Texte (EN)</span>
                       <textarea
                         value={draft.architecture?.descriptionEn ?? ''}
                         onChange={(e) =>
@@ -1136,13 +1147,13 @@ export default function AdminPage() {
                           }))
                         }
                         rows={3}
-                        className="px-4 py-3 rounded-xl border border-[#E8E6E1] bg-[#FAF9F7] focus:outline-none focus:ring-2 focus:ring-[#2D5BE3]/30"
+                        className="px-4 py-3 rounded-xl border border-[#E8E6E1] bg-[#FAF9F7] focus:outline-none focus:ring-2 focus:ring-[#2D5BE3]/20 focus:border-[#2D5BE3] transition"
                       />
                     </label>
                   )}
 
                   <label className="flex flex-col gap-1">
-                    <span className="text-xs font-mono text-[#6B6B6B]">Diagramme</span>
+                    <span className="text-xs font-medium text-[#6B6B6B]">Diagramme</span>
                     <textarea
                       value={draft.architecture?.diagram ?? ''}
                       onChange={(e) =>
@@ -1156,7 +1167,7 @@ export default function AdminPage() {
                         }))
                       }
                       rows={10}
-                      className="font-mono text-xs px-4 py-3 rounded-xl border border-[#E8E6E1] bg-[#FAF9F7] focus:outline-none focus:ring-2 focus:ring-[#2D5BE3]/30"
+                      className="font-mono text-xs px-4 py-3 rounded-xl border border-[#E8E6E1] bg-[#FAF9F7] focus:outline-none focus:ring-2 focus:ring-[#2D5BE3]/20 focus:border-[#2D5BE3] transition"
                       placeholder="flowchart TD\n  A-->B"
                     />
                   </label>

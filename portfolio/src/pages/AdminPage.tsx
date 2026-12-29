@@ -55,7 +55,7 @@ export default function Page() {
       <>
         <AdminPage />
         <div className="text-center pb-10">
-          <button type="button" onClick={() => void logout()} className="text-sm underline">
+          <button type="button" onClick={() => void logout()} className="text-sm font-medium border border-[#E8E6E1] bg-white px-4 py-2 rounded-full hover:border-red-500 hover:text-red-600 transition-colors">
             Se déconnecter
           </button>
         </div>
@@ -63,7 +63,7 @@ export default function Page() {
     )
   }
 
-  const field = 'px-4 py-3 rounded-xl border border-[#E8E6E1] bg-white'
+  const field = 'px-4 py-3 rounded-xl border border-[#E8E6E1] bg-white focus:outline-none focus:ring-2 focus:ring-[#2D5BE3]/20 focus:border-[#2D5BE3]'
   return (
     <form onSubmit={login} className="min-h-screen max-w-sm mx-auto px-6 pt-32 flex flex-col gap-4">
       <h1 className="text-2xl font-semibold">Espace admin</h1>
@@ -72,7 +72,7 @@ export default function Page() {
       <input inputMode="numeric" autoComplete="one-time-code" placeholder="Code à 6 chiffres" required
         pattern="[0-9]{6}" maxLength={6}
         value={code} onChange={(e) => setCode(e.target.value)} className={field} />
-      <button type="submit" className="bg-[#1A1A1A] text-white px-5 py-3 rounded-full">
+      <button type="submit" className="bg-[#2D5BE3] text-white font-medium px-5 py-3 rounded-full hover:bg-[#1A1A1A] transition-colors">
         Se connecter
       </button>
       {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
