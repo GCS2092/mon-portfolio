@@ -49,13 +49,9 @@ export function useLinks(): UseLinksApi {
   }, [])
 
   const loadFromServer = useCallback(async () => {
-    try {
-      const remote = await fetchLinksFromServer()
+    const remote = await fetchLinksFromServer()
       if (!remote) return
       _setLinks(remote)
-    } catch {
-      // ignore
-    }
   }, [])
 
   const saveToServer = useCallback(
@@ -74,7 +70,8 @@ export function useLinks(): UseLinksApi {
   }, [links])
 
   useEffect(() => {
-    void loadFromServer()
+    if (localStorage.getItem('admin:dirty:links') === '1') return
+    void loadFromServer().catch(() => {})
   }, [loadFromServer])
 
   return useMemo(

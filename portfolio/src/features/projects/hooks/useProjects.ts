@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import type { Project } from '../types'
-import { hasStoredProjects, loadProjects, resetProjects, saveProjects } from '../store/projectsStore'
+import { loadProjects, resetProjects, saveProjects } from '../store/projectsStore'
 import { fetchProjectsFromServer, saveProjectsToServer } from '../store/projectsApi'
 import { defaultProjects } from '../data/defaultProjects'
 
@@ -26,13 +26,9 @@ export function useProjects(): UseProjectsApi {
   })
 
   const loadFromServer = useCallback(async () => {
-    try {
-      const remote = await fetchProjectsFromServer()
+    const remote = await fetchProjectsFromServer()
       if (!remote) return
       _setProjects(remote)
-    } catch {
-      // ignore
-    }
   }, [])
 
   const saveToServer = useCallback(
@@ -43,8 +39,8 @@ export function useProjects(): UseProjectsApi {
   )
 
   useEffect(() => {
-    if (hasStoredProjects()) return
-    void loadFromServer()
+    if (localStorage.getItem('admin:dirty:projects') === '1') return
+    void loadFromServer().catch(() => {})
   }, [loadFromServer])
 
   useEffect(() => {

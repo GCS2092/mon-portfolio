@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import type { Project, ProjectTech } from '../../projects/types'
 import { useProjects } from '../../projects/hooks/useProjects'
@@ -66,7 +66,7 @@ export default function AdminPage({ onLogout }: { onLogout?: () => void }) {
   // L’authentification passe par le cookie de session (voir api/auth.ts)
   const adminToken = 'session'
   const [autoPublish, setAutoPublish] = useState(false)
-  const [projectsDirty, setProjectsDirty] = useState(false)
+  const [projectsDirty, setProjectsDirty] = useState(() => localStorage.getItem('admin:dirty:projects') === '1')
   const [publishState, setPublishState] = useState<
     | { status: 'idle' }
     | { status: 'loading' }
@@ -95,7 +95,7 @@ export default function AdminPage({ onLogout }: { onLogout?: () => void }) {
     | { status: 'error'; message: string }
   >({ status: 'idle' })
 
-  const [linksDirty, setLinksDirty] = useState(false)
+  const [linksDirty, setLinksDirty] = useState(() => localStorage.getItem('admin:dirty:links') === '1')
 
   const [frameworksState, setFrameworksState] = useState<
     | { status: 'idle' }
@@ -104,7 +104,7 @@ export default function AdminPage({ onLogout }: { onLogout?: () => void }) {
     | { status: 'error'; message: string }
   >({ status: 'idle' })
 
-  const [frameworksDirty, setFrameworksDirty] = useState(false)
+  const [frameworksDirty, setFrameworksDirty] = useState(() => localStorage.getItem('admin:dirty:frameworks') === '1')
 
   const [showFrameworksEnglishFields, setShowFrameworksEnglishFields] = useState(false)
 
@@ -114,7 +114,6 @@ export default function AdminPage({ onLogout }: { onLogout?: () => void }) {
       ...patch,
     })
     setFrameworksDirty(true)
-    void publishFrameworksIfNeeded()
   }
 
   const startNew = () => {
@@ -130,7 +129,6 @@ export default function AdminPage({ onLogout }: { onLogout?: () => void }) {
     }
     setLinks([...links, next])
     setLinksDirty(true)
-    if (autoPublish && adminToken.trim()) void onLinksPublish()
   }
 
   const onLinksUpdate = (id: string, patch: { label?: string; url?: string }) => {
@@ -145,13 +143,11 @@ export default function AdminPage({ onLogout }: { onLogout?: () => void }) {
       )
     )
     setLinksDirty(true)
-    if (autoPublish && adminToken.trim()) void onLinksPublish()
   }
 
   const onLinksDelete = (id: string) => {
     setLinks(links.filter((l) => l.id !== id))
     setLinksDirty(true)
-    if (autoPublish && adminToken.trim()) void onLinksPublish()
   }
 
   const onLinksReload = async () => {
@@ -188,7 +184,7 @@ export default function AdminPage({ onLogout }: { onLogout?: () => void }) {
     try {
       await saveFrameworksToServer(adminToken.trim())
       setFrameworksState({ status: 'success' })
-      setFrameworksDirty(false)
+      if (latestFrameworks.current === frameworksContent) setFrameworksDirty(false)
     } catch (e) {
       setFrameworksState({
         status: 'error',
@@ -197,11 +193,6 @@ export default function AdminPage({ onLogout }: { onLogout?: () => void }) {
     }
   }
 
-  const publishFrameworksIfNeeded = async () => {
-    if (!autoPublish) return
-    if (!adminToken.trim()) return
-    void onFrameworksPublish()
-  }
 
   const onLinksPublish = async () => {
     if (!adminToken.trim()) return
@@ -209,7 +200,7 @@ export default function AdminPage({ onLogout }: { onLogout?: () => void }) {
     try {
       await saveLinksToServer(adminToken.trim())
       setLinksState({ status: 'success' })
-      setLinksDirty(false)
+      if (latestLinks.current === links) setLinksDirty(false)
     } catch (e) {
       setLinksState({
         status: 'error',
@@ -225,22 +216,6 @@ export default function AdminPage({ onLogout }: { onLogout?: () => void }) {
     setDraft(p)
   }
 
-  const publishProjectsIfNeeded = async () => {
-    if (!autoPublish) return
-    if (!adminToken.trim()) return
-
-    setPublishState({ status: 'loading' })
-    try {
-      await saveToServer(adminToken.trim())
-      setPublishState({ status: 'success' })
-      setProjectsDirty(false)
-    } catch (e) {
-      setPublishState({
-        status: 'error',
-        message: e instanceof Error ? e.message : 'publish_failed',
-      })
-    }
-  }
 
   const onSave = () => {
     const slug = normalizeSlug(draft.slug || draft.title)
@@ -287,7 +262,6 @@ export default function AdminPage({ onLogout }: { onLogout?: () => void }) {
     setDraft(next)
 
     setProjectsDirty(true)
-    void publishProjectsIfNeeded()
   }
 
   const onSaveAndPreview = () => {
@@ -303,7 +277,6 @@ export default function AdminPage({ onLogout }: { onLogout?: () => void }) {
     startNew()
 
     setProjectsDirty(true)
-    void publishProjectsIfNeeded()
   }
 
   const onExport = () => {
@@ -318,7 +291,6 @@ export default function AdminPage({ onLogout }: { onLogout?: () => void }) {
     startNew()
 
     setProjectsDirty(true)
-    void publishProjectsIfNeeded()
   }
 
   const onPublishToVercel = async () => {
@@ -327,7 +299,7 @@ export default function AdminPage({ onLogout }: { onLogout?: () => void }) {
     try {
       await saveToServer(adminToken.trim())
       setPublishState({ status: 'success' })
-      setProjectsDirty(false)
+      if (latestProjects.current === projects) setProjectsDirty(false)
     } catch (e) {
       setPublishState({
         status: 'error',
@@ -349,6 +321,41 @@ export default function AdminPage({ onLogout }: { onLogout?: () => void }) {
       })
     }
   }
+
+  const latestProjects = useRef(projects)
+  latestProjects.current = projects
+  const latestLinks = useRef(links)
+  latestLinks.current = links
+  const latestFrameworks = useRef(frameworksContent)
+  latestFrameworks.current = frameworksContent
+
+  useEffect(() => {
+    localStorage.setItem('admin:dirty:projects', projectsDirty ? '1' : '0')
+    localStorage.setItem('admin:dirty:links', linksDirty ? '1' : '0')
+    localStorage.setItem('admin:dirty:frameworks', frameworksDirty ? '1' : '0')
+    if (!projectsDirty && !linksDirty && !frameworksDirty) return
+    const warn = (e: BeforeUnloadEvent) => e.preventDefault()
+    window.addEventListener('beforeunload', warn)
+    return () => window.removeEventListener('beforeunload', warn)
+  }, [projectsDirty, linksDirty, frameworksDirty])
+
+  useEffect(() => {
+    if (!autoPublish || !projectsDirty) return
+    const t = setTimeout(() => void onPublishToVercel(), 1500)
+    return () => clearTimeout(t)
+  }, [autoPublish, projectsDirty, projects])
+
+  useEffect(() => {
+    if (!autoPublish || !linksDirty) return
+    const t = setTimeout(() => void onLinksPublish(), 1500)
+    return () => clearTimeout(t)
+  }, [autoPublish, linksDirty, links])
+
+  useEffect(() => {
+    if (!autoPublish || !frameworksDirty) return
+    const t = setTimeout(() => void onFrameworksPublish(), 1500)
+    return () => clearTimeout(t)
+  }, [autoPublish, frameworksDirty, frameworksContent])
 
   return (
     <AdminShell tab={tab} onTab={setTab} onLogout={onLogout} dirty={{ projects: projectsDirty, links: linksDirty, frameworks: frameworksDirty }}>
@@ -436,7 +443,7 @@ export default function AdminPage({ onLogout }: { onLogout?: () => void }) {
                 <span className="text-xs font-mono text-slate-500">…</span>
               )}
               {publishState.status === 'success' && (
-                <span className="text-xs font-mono text-green-600">OK</span>
+                <span className="text-xs font-mono text-green-600">Fait</span>
               )}
               {publishState.status === 'error' && (
                 <span className="text-xs font-mono text-red-600">{publishState.message}</span>
@@ -483,7 +490,6 @@ export default function AdminPage({ onLogout }: { onLogout?: () => void }) {
                     if (!window.confirm('Remettre les projets par dÃ©faut ?')) return; resetToDefault()
                     startNew()
                     setProjectsDirty(true)
-                    void publishProjectsIfNeeded()
                   }}
                   className="text-xs font-mono text-slate-500 hover:text-slate-800"
                 >
@@ -566,7 +572,7 @@ export default function AdminPage({ onLogout }: { onLogout?: () => void }) {
                   <span className="text-xs font-mono text-slate-500">…</span>
                 )}
                 {linksState.status === 'success' && (
-                  <span className="text-xs font-mono text-green-600">OK</span>
+                  <span className="text-xs font-mono text-green-600">Fait</span>
                 )}
                 {linksState.status === 'error' && (
                   <span className="text-xs font-mono text-red-600">{linksState.message}</span>
@@ -698,7 +704,7 @@ export default function AdminPage({ onLogout }: { onLogout?: () => void }) {
                   <span className="text-xs font-mono text-slate-500">…</span>
                 )}
                 {frameworksState.status === 'success' && (
-                  <span className="text-xs font-mono text-green-600">OK</span>
+                  <span className="text-xs font-mono text-green-600">Fait</span>
                 )}
                 {frameworksState.status === 'error' && (
                   <span className="text-xs font-mono text-red-600">{frameworksState.message}</span>

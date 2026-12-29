@@ -25,13 +25,9 @@ export function useFrameworks(): UseFrameworksApi {
   }, [])
 
   const loadFromServer = useCallback(async () => {
-    try {
-      const remote = await fetchFrameworksFromServer()
+    const remote = await fetchFrameworksFromServer()
       if (!remote) return
       _setContent(remote)
-    } catch {
-      // ignore
-    }
   }, [])
 
   const saveToServer = useCallback(
@@ -50,7 +46,8 @@ export function useFrameworks(): UseFrameworksApi {
   }, [content])
 
   useEffect(() => {
-    void loadFromServer()
+    if (localStorage.getItem('admin:dirty:frameworks') === '1') return
+    void loadFromServer().catch(() => {})
   }, [loadFromServer])
 
   return useMemo(
