@@ -1,16 +1,38 @@
-import ProjectCard from '../features/projects/components/ProjectCard'
+import { Link } from 'react-router-dom'
+import Shot from '../components/Shot'
 import { useProjects } from '../features/projects/hooks/useProjects'
 import { useI18n } from '../features/i18n/useI18n'
+import { getProjectShortDescription, getProjectTitle } from '../features/projects/i18n'
+
+const tints = ['bg-[#e9e2d3]', 'bg-[#dce5e1]', 'bg-[#f1ddd3]', 'bg-[#dde2ec]']
 
 export default function Projects() {
-  const { t } = useI18n()
+  const { t, lang } = useI18n()
   const { projects } = useProjects()
+  const fr = lang === 'fr'
 
   return (
-    <section id="projects" className="max-w-5xl mx-auto px-4 md:px-6 py-12 scroll-mt-20">
-      <h2 className="font-display font-medium tracking-tight text-3xl mb-6 px-2">{t('projects.title')}</h2>
-      <div className="grid grid-cols-2 lg:grid-cols-3 gap-2 sm:gap-3">
-        {projects.map((project, index) => <ProjectCard key={project.slug} project={project} index={index} />)}
+    <section id="projects" className="bg-[#f6f3ec] text-[#101826] px-4 md:px-6 py-20 md:py-28 scroll-mt-10">
+      <div className="max-w-6xl mx-auto">
+        <h2 className="font-display font-bold tracking-tight text-5xl md:text-7xl mb-12">{t('projects.title')}</h2>
+        <div className="space-y-6">
+          {projects.map((p, i) => (
+            <article key={p.slug} className={`group grid md:grid-cols-5 gap-8 items-center rounded-[2rem] p-5 md:p-10 ${tints[i % tints.length]}`}>
+              <Link to={`/project/${p.slug}`} className={`md:col-span-3 block aspect-[16/10] overflow-hidden rounded-xl shadow-xl ${i % 2 ? 'md:order-last' : ''}`}>
+                <div className="w-full h-full transition-transform duration-500 group-hover:scale-105"><Shot project={p} /></div>
+              </Link>
+              <div className="md:col-span-2 min-w-0">
+                <p className="text-sm text-slate-600 mb-3">{p.year}</p>
+                <h3 className="font-display font-bold text-3xl md:text-4xl tracking-tight mb-4 break-words">{getProjectTitle(p, lang)}</h3>
+                <p className="text-slate-700 leading-relaxed mb-5">{getProjectShortDescription(p, lang)}</p>
+                <div className="flex flex-wrap items-center gap-5 text-sm font-medium">
+                  <Link to={`/project/${p.slug}`} className="rounded-full bg-[#101826] text-white px-6 py-3">{t('projects.viewProjectCta')}</Link>
+                  {p.link?.startsWith('http') && <a href={p.link} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">{fr ? 'Site en ligne' : 'Live site'} ↗</a>}
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
       </div>
     </section>
   )

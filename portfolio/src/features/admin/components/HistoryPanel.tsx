@@ -35,7 +35,7 @@ export function HistoryPanel() {
   }
 
   return (
-    <div className="mt-6 bg-white rounded-xl border border-slate-200 shadow-sm p-5">
+    <div className="mt-6 bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
       <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
         <h2 className="font-semibold">Historique des publications</h2>
         <select value={type} onChange={(e) => setType(e.target.value)} className="border border-slate-200 rounded-lg px-3 py-1.5 text-sm">
@@ -48,7 +48,7 @@ export function HistoryPanel() {
       {versions.map((v) => (
         <div key={v.id} className="flex flex-wrap items-center justify-between gap-3 py-2 border-t border-slate-100 text-sm">
           <span>{new Date(v.date).toLocaleString('fr-FR')}{v.count !== null && ` (${v.count} éléments)`}</span>
-          <button type="button" onClick={() => void restore(v)} className="text-blue-600 font-medium hover:underline">Restaurer</button>
+          <button type="button" onClick={() => void restore(v)} className="text-[#a9502f] font-medium hover:underline">Restaurer</button>
         </div>
       ))}
     </div>

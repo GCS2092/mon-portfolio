@@ -1,3 +1,4 @@
+import PageTransition from './components/PageTransition'
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
 import type { ReactNode } from 'react'
 
@@ -24,8 +25,8 @@ export default function App() {
         <div className="relative bg-slate-50 min-h-screen">
           <PublicOnly><Navbar /></PublicOnly>
 
-          <main>
-            <Routes>
+          <main className="site">
+            <PageTransition><Routes>
               {/* Page d'accueil */}
               <Route path="/" element={<HomePage />} />
 
@@ -41,7 +42,7 @@ export default function App() {
                 path="/project/:slug/architecture"
                 element={<ProjectArchitecturePage />}
               />
-            </Routes>
+            </Routes></PageTransition>
           </main>
 
           <PublicOnly><Footer /></PublicOnly>

@@ -1,20 +1,27 @@
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
-  html {
-    scroll-behavior: smooth;
-  }
+  html { scroll-behavior: smooth; }
   body {
-    background-color: #FAF9F7;
-    color: #1A1A1A;
-    font-family: 'DM Sans', sans-serif;
-    -webkit-font-smoothing: antialiased;
+    @apply bg-slate-50 text-slate-900 font-sans antialiased;
   }
-  ::selection {
-    background-color: #2D5BE3;
-    color: #FAF9F7;
+  ::selection { @apply bg-blue-600 text-white; }
+  :focus-visible { @apply outline outline-2 outline-offset-2 outline-blue-500; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
   }
 }
-html, body { font-family: 'Manrope', sans-serif; background: #F3F4F6; }
+.font-display { font-family: 'Bricolage Grotesque', sans-serif; }
+
+
+/* animations-client */
+.site a.rounded-full, .site article, .site .grid > a { transition: translate .25s ease, box-shadow .25s ease; }
+.site a.rounded-full:hover, .site article:hover, .site .grid > a:hover { translate: 0 -5px; box-shadow: 0 14px 30px rgb(16 24 38 / .16); }

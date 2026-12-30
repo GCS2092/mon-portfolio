@@ -1,8 +1,9 @@
 import { Link, useLocation } from 'react-router-dom'
-import { personalInfo } from '../data/links'
+import { useProfile } from '../features/profile/useProfile'
 import { useI18n } from '../features/i18n/useI18n'
 
 export default function Navbar() {
+  const [profile] = useProfile()
   const { t, lang, toggleLang } = useI18n()
   const { pathname, hash } = useLocation()
 
@@ -19,13 +20,13 @@ export default function Navbar() {
       <header className="pointer-events-none fixed top-6 md:top-3 inset-x-0 z-50 px-7 md:px-6">
         <nav className="pointer-events-auto ml-auto w-fit md:mx-auto md:w-full md:max-w-5xl flex items-center md:justify-between gap-3 bg-white/90 backdrop-blur-md shadow-sm rounded-full p-1.5 md:px-5 md:py-2">
           <div className="hidden md:flex items-center gap-6 text-sm">
-            {items.slice(1).map((i) => (
+            {items.map((i) => (
               <Link key={i.to} to={i.to} onClick={() => scrollTo(i.to)} className={i.active ? 'text-blue-600 font-medium' : 'text-slate-600 hover:text-slate-900'}>{i.label}</Link>
             ))}
           </div>
           <div className="flex items-center gap-2">
             <button type="button" onClick={toggleLang} aria-label="Toggle language" className="text-xs px-3 py-2 rounded-full bg-slate-100">{t('nav.lang')}</button>
-            <a href={`mailto:${personalInfo.email}`} className="hidden md:inline-block text-sm bg-slate-900 text-white px-4 py-2 rounded-full hover:bg-blue-600">{t('nav.cta')}</a>
+            <a href={`mailto:${profile.email}`} className="hidden md:inline-block text-sm bg-slate-900 text-white px-4 py-2 rounded-full hover:bg-blue-600">{t('nav.cta')}</a>
           </div>
         </nav>
       </header>

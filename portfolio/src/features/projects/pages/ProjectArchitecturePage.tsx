@@ -9,7 +9,7 @@ import { groupOf, stackOrder } from '../components/StackGroups'
 
 const layers: Record<string, { fr: string; en: string; color: string }> = {
   Interface: { fr: 'Ce que voit le client', en: 'What the customer sees', color: 'bg-blue-600' },
-  Serveur: { fr: 'Le moteur', en: 'The engine', color: 'bg-slate-900' },
+  Serveur: { fr: 'Le moteur', en: 'The engine', color: 'bg-[#101826]' },
   'Données': { fr: 'Les informations', en: 'The data', color: 'bg-emerald-600' },
   'Services et outils': { fr: 'Les services connectés', en: 'Connected services', color: 'bg-amber-600' },
 }
@@ -53,12 +53,12 @@ export default function ProjectArchitecturePage() {
     .filter((step) => step.items.length)
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen bg-[#f6f3ec]">
       <section className="max-w-3xl mx-auto px-3 pt-16 md:pt-28 pb-16">
         <Link to={`/project/${project.slug}`} className="inline-block text-sm text-slate-600 mb-4 px-2">
           &larr; {t('architecture.backToProject').replace('\u2190 ', '')}
         </Link>
-        <div className="rounded-3xl bg-slate-900 text-white p-6 md:p-10 mb-4">
+        <div className="rounded-3xl bg-[#101826] text-white p-6 md:p-10 mb-4">
           <h1 className="font-display font-semibold text-2xl md:text-4xl tracking-tight break-words">
             {t('architecture.title', { title: getProjectTitle(project, lang) })}
           </h1>

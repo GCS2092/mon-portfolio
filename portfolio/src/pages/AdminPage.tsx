@@ -58,19 +58,19 @@ export default function Page() {
     )
   }
 
-  const field = 'px-4 py-3 rounded-xl border border-[#E8E6E1] bg-white'
+  const field = 'px-4 py-3 rounded-2xl border border-[#E8E6E1] bg-white'
   return (
-    <form onSubmit={login} className="min-h-screen max-w-sm mx-auto px-6 pt-32 flex flex-col gap-4">
-      <h1 className="text-2xl font-semibold">Espace admin</h1>
+    <div className="min-h-screen bg-[#f6f3ec]"><form onSubmit={login} className="min-h-screen max-w-sm mx-auto px-6 pt-32 flex flex-col gap-4">
+      <h1 className="font-display text-3xl font-bold">Espace admin</h1>
       <input type="password" autoComplete="current-password" placeholder="Mot de passe" required
         value={password} onChange={(e) => setPassword(e.target.value)} className={field} />
       <input inputMode="numeric" autoComplete="one-time-code" placeholder="Code à 6 chiffres" required
         pattern="[0-9]{6}" maxLength={6}
         value={code} onChange={(e) => setCode(e.target.value)} className={field} />
-      <button type="submit" className="bg-blue-600 hover:bg-blue-700 text-white font-medium px-5 py-3 rounded-xl">
+      <button type="submit" className="bg-[#101826] hover:bg-[#243447] text-white font-medium px-5 py-3 rounded-2xl">
         Se connecter
       </button>
       {error && <p role="alert" className="text-sm text-red-700 bg-red-50 border border-red-200 rounded-lg px-4 py-3">{error}</p>}
-    </form>
+    </form></div>
   )
 }

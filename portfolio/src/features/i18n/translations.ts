@@ -53,7 +53,7 @@ type Dict = Record<TranslationKey, string>
 const fr: Dict = {
   'nav.projects': 'Projets',
   'nav.contact': 'Contact',
-  'nav.frameworks': 'Frameworks',
+  'nav.frameworks': 'Services',
   'nav.cta': 'Me contacter',
   'nav.lang': 'EN',
 
@@ -123,7 +123,7 @@ const fr: Dict = {
 const en: Dict = {
   'nav.projects': 'Projects',
   'nav.contact': 'Contact',
-  'nav.frameworks': 'Frameworks',
+  'nav.frameworks': 'Services',
   'nav.cta': 'Contact me',
   'nav.lang': 'FR',
 
