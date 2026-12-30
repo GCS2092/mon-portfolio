@@ -26,7 +26,7 @@ export default function Projects() {
                 <h3 className="font-display font-bold text-3xl md:text-4xl tracking-tight mb-4 break-words">{getProjectTitle(p, lang)}</h3>
                 <p className="text-slate-700 leading-relaxed mb-5">{getProjectShortDescription(p, lang)}</p>
                 <div className="flex flex-wrap items-center gap-5 text-sm font-medium">
-                  <Link to={`/project/${p.slug}`} className="rounded-full bg-[#101826] text-white px-6 py-3">{t('projects.viewProjectCta')}</Link>
+                  <Link to={`/project/${p.slug}`} className="rounded-full bg-[#101826] text-white px-6 py-3 transition-transform active:scale-95">{t('projects.viewProjectCta')}</Link>
                   {p.link?.startsWith('http') && <a href={p.link} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">{fr ? 'Site en ligne' : 'Live site'} ↗</a>}
                 </div>
               </div>

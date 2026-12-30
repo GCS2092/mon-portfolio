@@ -9,6 +9,7 @@ import { AdminShell, AdminOverview, type AdminTab } from '../components/AdminShe
 import { notify } from '../components/Toaster'
 import { ProfilePanel } from '../components/ProfilePanel'
 import { HistoryPanel } from '../components/HistoryPanel'
+import { CvPanel } from '../components/CvPanel'
 import ImageUpload from '../components/ImageUpload'
 
 function downloadJson(filename: string, data: unknown) {
@@ -412,6 +413,7 @@ export default function AdminPage({ onLogout }: { onLogout?: () => void }) {
             onNew={() => { if (confirmDiscard()) startNew(); setTab('projects') }} />
         )}
         {tab === 'home' && <ProfilePanel />}
+        {tab === 'home' && <CvPanel />}
         {tab === 'home' && <HistoryPanel />}
         <div className={tab === 'projects' ? 'flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-8' : 'hidden'}>
           <div>
