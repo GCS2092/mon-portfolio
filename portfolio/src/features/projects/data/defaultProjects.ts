@@ -2,97 +2,30 @@ import type { Project } from '../types'
 
 export const defaultProjects: Project[] = [
   {
-    id: 1,
-    slug: 'basketblog',
-    title: 'BasketBlog',
-    shortDescription:
-      'Blog basket full-stack avec CMS headless, API REST et application installable sur mobile (PWA).',
-    fullDescription:
-      'BasketBlog est un blog moderne dédié au basket-ball construit avec une architecture headless. Les rédacteurs publient le contenu via Strapi, un CMS headless qui stocke les données dans PostgreSQL et expose automatiquement une API REST. Le frontend Next.js consomme cette API pour afficher les articles, catégories, tags et auteurs. Le site est responsive et fonctionne comme une Progressive Web App, pouvant être installée sur mobile ou desktop.',
-    tags: ['Next.js', 'Strapi', 'PostgreSQL', 'Tailwind CSS', 'TypeScript', 'PWA'],
-    link: 'https://basket-blog-seven.vercel.app',
-    year: '2025',
-    status: 'En production',
-    architecture: {
-      description:
-        'Architecture headless : le frontend Next.js consomme une API REST fournie par Strapi, qui interagit avec PostgreSQL pour stocker et récupérer les données.',
-      diagram: `flowchart TD
-  User[Utilisateur / Mobile PWA]
-  Frontend[Frontend — Next.js]
-  API[Backend — Strapi API REST]
-  DB[(Base de données — PostgreSQL)]
-  Admin[Rédacteur — Strapi Admin]
- 
-  User --> Frontend
-  Frontend --> API
-  API --> DB
-  DB --> API
-  API --> Frontend
-  Frontend --> User
-
-  Admin --> API`,
-    },
-    stack: [
-      {
-        name: 'Next.js',
-        role: 'Frontend',
-        color: '#000000',
-        description:
-          'Framework React utilisé pour construire l\u2019interface utilisateur, gérer le routing, le SEO et le rendu (SSR/SSG).',
-        how: 'Le frontend appelle l\u2019API REST de Strapi pour récupérer les données du blog et générer les pages.',
-        importance:
-          'Point d\u2019entrée utilisateur : sans le frontend, aucune interface ni accès au contenu.',
-      },
-      {
-        name: 'Strapi',
-        role: 'Backend / CMS headless',
-        color: '#4945FF',
-        description:
-          'CMS headless Node.js permettant aux rédacteurs de gérer le contenu via une interface graphique.',
-        how: 'Expose automatiquement une API REST et communique avec PostgreSQL.',
-        importance:
-          'Cœur du système : gère le contenu, les permissions et la logique métier.',
-      },
-      {
-        name: 'PostgreSQL',
-        role: 'Base de données',
-        color: '#336791',
-        description:
-          'Base de données relationnelle stockant toutes les informations du blog.',
-        how: 'Strapi interroge la base pour lire et écrire les données.',
-        importance: 'Stockage persistant : sans base de données, aucune donnée n\u2019existe.',
-      },
-      {
-        name: 'Tailwind CSS',
-        role: 'Styles',
-        color: '#06B6D4',
-        description:
-          'Framework CSS utilitaire pour construire rapidement une interface moderne.',
-        how: 'Utilisé directement dans les composants React via des classes.',
-        importance:
-          'Améliore l\u2019expérience utilisateur et la rapidité de développement UI.',
-      },
-      {
-        name: 'PWA',
-        role: 'Application installable',
-        color: '#F59E0B',
-        description:
-          'Permet d\u2019installer le site comme une application native sur mobile ou desktop.',
-        how: 'Manifeste + service worker pour cache et offline.',
-        importance:
-          'Transforme le site web en application mobile accessible hors navigateur.',
-      },
-      {
-        name: 'TypeScript',
-        role: 'Langage',
-        color: '#3178C6',
-        description:
-          'Ajoute un typage statique à JavaScript pour améliorer la fiabilité du code.',
-        how: 'Utilisé dans tout le projet pour typer les données et composants.',
-        importance: 'Réduit les bugs et améliore la maintenabilité du projet.',
-      },
-    ],
+  "id": 1,
+  "slug": "sonshop",
+  "title": "SonShop",
+  "year": "2026",
+  "status": "En production",
+  "link": "https://sonshop.beauty/",
+  "tags": ["React", "Node.js", "Express", "Prisma", "MySQL", "Tailwind CSS", "PWA"],
+  "shortDescription": "Boutique de mode en ligne pour le Sénégal et l'international, avec espace client et outils de gestion.",
+  "shortDescriptionEn": "Online fashion store for Senegal and abroad, with a customer area and management tools.",
+  "fullDescription": "SonShop est une plateforme e-commerce de vêtements et d'accessoires. Les clients parcourent le catalogue, gèrent leur panier et leurs favoris, paient par Mobile Money et suivent leurs commandes. La partie gestion couvre les produits, les stocks, les commandes, la facturation, plusieurs magasins et un espace vendeur.",
+  "fullDescriptionEn": "SonShop is an e-commerce platform for clothing and accessories. Customers browse the catalogue, manage their cart and wishlist, pay with Mobile Money and track their orders. The back office covers products, stock, orders, invoicing, multiple stores and a seller area.",
+  "architecture": {
+    "description": "Un frontend React installable (PWA) consomme une API Node.js / Express, qui accède à une base MySQL via Prisma.",
+    "descriptionEn": "An installable React frontend (PWA) calls a Node.js / Express API, which accesses a MySQL database through Prisma.",
+    "diagram": "flowchart TD\n  Client[Client - PWA React] --> API[API Node.js / Express]\n  API --> DB[(MySQL via Prisma)]\n  API --> Media[Cloudinary]"
   },
+  "stack": [
+    { "name": "React", "role": "Frontend", "color": "#61DAFB", "description": "Interface de la boutique et de l'administration.", "how": "Consomme l'API du backend." },
+    { "name": "Node.js / Express", "role": "Backend", "color": "#68A063", "description": "API et logique métier.", "how": "Gère catalogue, panier, commandes et paiements." },
+    { "name": "Prisma", "role": "ORM", "color": "#2D3748", "description": "Modèle de données et migrations.", "how": "Fait le lien entre l'API et la base." },
+    { "name": "MySQL", "role": "Base de données", "color": "#4479A1", "description": "Stockage des produits, commandes et comptes.", "how": "Interrogée via Prisma." },
+    { "name": "PWA", "role": "Application installable", "color": "#F59E0B", "description": "Installation sur mobile sans passer par un store.", "how": "Manifeste et service worker." }
+  ]
+},
   {
     id: 2,
     slug: 'aibd',

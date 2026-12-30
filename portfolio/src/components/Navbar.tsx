@@ -19,6 +19,7 @@ export default function Navbar() {
     <>
       <header className="pointer-events-none fixed top-6 md:top-3 inset-x-0 z-50 px-7 md:px-6">
         <nav className="pointer-events-auto ml-auto w-fit md:mx-auto md:w-full md:max-w-5xl flex items-center md:justify-between gap-3 bg-white/90 backdrop-blur-md shadow-sm rounded-full p-1.5 md:px-5 md:py-2">
+          <Link to="/#hero" onClick={() => scrollTo('/#hero')} aria-label="Coeurson GAMA"><img src="/favicon.svg" alt="" className="w-8 h-8" /></Link>
           <div className="hidden md:flex items-center gap-6 text-sm">
             {items.map((i) => (
               <Link key={i.to} to={i.to} onClick={() => scrollTo(i.to)} className={i.active ? 'text-[#a9502f] font-medium' : 'text-slate-600 hover:text-slate-900'}>{i.label}</Link>

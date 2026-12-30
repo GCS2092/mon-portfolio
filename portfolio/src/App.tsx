@@ -4,6 +4,7 @@ import type { ReactNode } from 'react'
 
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
+import WhatsAppButton from './components/WhatsAppButton'
 import ScrollToHash from './components/ScrollToHash'
 import { I18nProvider } from './features/i18n/I18nProvider'
 
@@ -46,6 +47,7 @@ export default function App() {
           </main>
 
           <PublicOnly><Footer /></PublicOnly>
+          <PublicOnly><WhatsAppButton /></PublicOnly>
         </div>
       </I18nProvider>
     </BrowserRouter>

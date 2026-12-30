@@ -9,6 +9,7 @@ import { AdminShell, AdminOverview, type AdminTab } from '../components/AdminShe
 import { notify } from '../components/Toaster'
 import { ProfilePanel } from '../components/ProfilePanel'
 import { HistoryPanel } from '../components/HistoryPanel'
+import ImageUpload from '../components/ImageUpload'
 
 function downloadJson(filename: string, data: unknown) {
   const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' })
@@ -895,6 +896,7 @@ export default function AdminPage({ onLogout }: { onLogout?: () => void }) {
                     placeholder="Vide = capture automatique du site"
                   />
                 </label>
+                <ImageUpload value={draft.image} onChange={(image) => setDraft((d) => ({ ...d, image }))} />
 
                 <label className="flex flex-col gap-1">
                   <span className="text-xs font-medium text-slate-500">Repo Git</span>
