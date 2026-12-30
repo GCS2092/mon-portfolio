@@ -1,4 +1,5 @@
 import Shot from '../components/Shot'
+import InstallButton from '../components/InstallButton'
 import CvButton from '../components/CvButton'
 import { useProfile } from '../features/profile/useProfile'
 import { useI18n } from '../features/i18n/useI18n'
@@ -27,6 +28,7 @@ export default function Hero() {
           <div className="mt-8 flex flex-wrap gap-3 font-medium">
             <a href="#contact" className="rounded-full bg-[#ff7a4d] text-[#101826] px-7 py-3.5 hover:bg-[#ff946f]">{t('nav.cta')}</a>
             <a href="#projects" className="rounded-full border border-white/25 px-7 py-3.5 hover:bg-white/10">{t('hero.ctaProjects')}</a>
+            <InstallButton fr={fr} />
             <CvButton label={fr ? 'Télécharger mon CV' : 'Download my CV'} />
           </div>
           <p className="mt-10 pt-6 border-t border-white/10 text-sm text-slate-400">
