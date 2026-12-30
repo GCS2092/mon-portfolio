@@ -22,7 +22,7 @@ export default function App() {
     <BrowserRouter>
       <I18nProvider>
         <ScrollToHash />
-        <div className="relative bg-slate-50 min-h-screen">
+        <div className="relative bg-[#f6f3ec] min-h-screen">
           <PublicOnly><Navbar /></PublicOnly>
 
           <main className="site">

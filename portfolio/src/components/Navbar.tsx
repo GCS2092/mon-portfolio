@@ -21,12 +21,12 @@ export default function Navbar() {
         <nav className="pointer-events-auto ml-auto w-fit md:mx-auto md:w-full md:max-w-5xl flex items-center md:justify-between gap-3 bg-white/90 backdrop-blur-md shadow-sm rounded-full p-1.5 md:px-5 md:py-2">
           <div className="hidden md:flex items-center gap-6 text-sm">
             {items.map((i) => (
-              <Link key={i.to} to={i.to} onClick={() => scrollTo(i.to)} className={i.active ? 'text-blue-600 font-medium' : 'text-slate-600 hover:text-slate-900'}>{i.label}</Link>
+              <Link key={i.to} to={i.to} onClick={() => scrollTo(i.to)} className={i.active ? 'text-[#a9502f] font-medium' : 'text-slate-600 hover:text-slate-900'}>{i.label}</Link>
             ))}
           </div>
           <div className="flex items-center gap-2">
             <button type="button" onClick={toggleLang} aria-label="Toggle language" className="text-xs px-3 py-2 rounded-full bg-slate-100">{t('nav.lang')}</button>
-            <a href={`mailto:${profile.email}`} className="hidden md:inline-block text-sm bg-slate-900 text-white px-4 py-2 rounded-full hover:bg-blue-600">{t('nav.cta')}</a>
+            <a href={`mailto:${profile.email}`} className="hidden md:inline-block text-sm bg-slate-900 text-white px-4 py-2 rounded-full hover:bg-[#a9502f]">{t('nav.cta')}</a>
           </div>
         </nav>
       </header>
